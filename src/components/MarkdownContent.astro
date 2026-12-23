@@ -1,29 +1,30 @@
 ---
 import manifest from '../generated/pages.json';
+import { keyOf, ui, type Lang } from '../lib/notes';
 import Handwritten from './Handwritten.astro';
 import Comments from './Comments.astro';
 import CourseContents from './CourseContents.astro';
 
-const { entry } = Astro.locals.starlightRoute;
-const key = (entry.filePath ?? '').replace(/^.*src\/content\/docs\//, '').replace(/\.mdx?$/, '');
+const { entry, locale } = Astro.locals.starlightRoute;
+const lang: Lang = locale === 'en' ? 'en' : 'zh';
+const t = ui[lang];
+const key = keyOf(entry.filePath); // 中英文頁面共用同一份 PDF
 const pdf = (manifest as Record<string, any>)[key];
-const isProblem = key.split('/')[1] === 'problems';
-const isLeaf = key.split('/').length > 2;
-const isCourse = /^[^/]+\/index$/.test(key);
-const { tags = [], difficulty } = entry.data;
+const [course, kind, ...rest] = key.split('/');
+const { tags = [], difficulty, title } = entry.data;
 ---
 
 <div class="sl-markdown-content">
   {(difficulty || tags.length > 0) && (
     <p class="note-meta">
-      {difficulty && <span class="difficulty">難度：{difficulty}</span>}
-      {tags.map((t: string) => <span>#{t}</span>)}
+      {difficulty && <span class="difficulty">{t.difficulty}{t.levels[difficulty]}</span>}
+      {tags.map((tag: string) => <span>#{tag}</span>)}
     </p>
   )}
   <slot />
-  {isCourse && <CourseContents course={key.split('/')[0]} />}
-  {pdf && (isProblem ? (
-    <details><summary>手寫過程與答案</summary><Handwritten {...pdf} dir={key} title={entry.data.title} /></details>
-  ) : <Handwritten {...pdf} dir={key} title={entry.data.title} />)}
+  {kind === 'index' && <CourseContents course={course} lang={lang} />}
+  {pdf && (kind === 'problems' ? (
+    <details><summary>{t.solution}</summary><Handwritten {...pdf} lang={lang} dir={key} title={title} /></details>
+  ) : <Handwritten {...pdf} lang={lang} dir={key} title={title} />)}
 </div>
-{isLeaf && <Comments />}
+{rest.length > 0 && <Comments />}

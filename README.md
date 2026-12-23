@@ -5,12 +5,28 @@
 2. 推上 GitHub，網站建置時會自動把 PDF 轉成逐頁圖片並建立頁面。
 3. （建議）在 `src/content/docs/` 的相同路徑新增同名 `.md`，寫標題、摘要和標籤。手寫內容搜尋不到，搜尋靠的是這些文字。
 
-例如 `public/pdf/linear-algebra/notes/eigenvalues.pdf`
-對應 `src/content/docs/linear-algebra/notes/eigenvalues.md`。
+例如 `public/pdf/calculus/notes/limits.pdf`
+對應 `src/content/docs/calculus/notes/limits.md`。
+
+| 科目 | 資料夾 |
+|---|---|
+| 微積分 | `calculus` |
+| 工程數學 | `engineering-mathematics` |
+| 熱流一 | `thermal-fluids-1` |
+| 電路學 | `circuits` |
+| 材料力學 | `mechanics-of-materials` |
+| 應用力學 | `applied-mechanics` |
+| 電子一 | `electronics-1` |
+| 熱流二 | `thermal-fluids-2` |
 
 - 單一 PDF 上限 25 MiB。
 - 題目的手寫稿會自動收合；原始 PDF 可以被任何人下載。
 - 科目名稱與簡介在 `src/content/docs/<科目>/index.md`。
+
+## 英文版
+英文頁面在 `/en/`，文字放在 `src/content/docs/en/`，路徑和中文版相同，例如
+`src/content/docs/en/calculus/notes/limits.md`。PDF 兩種語言共用，不用重複放。
+還沒翻譯的頁面會先顯示中文並附上提示。
 
 ## 主頁
 - 網站名稱、紅色大字和簡介：`site.config.mjs`。
