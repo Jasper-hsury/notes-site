@@ -1,29 +1,24 @@
 ---
 // 科目首頁的目次：自動列出這一科的筆記和題目
-import { getCollection } from 'astro:content';
-const { course } = Astro.props;
-const all = (await getCollection('docs')).map((d) => ({
-  ...d,
-  path: (d.filePath ?? '').replace(/^.*src\/content\/docs\//, '').split('/'),
-}));
-const pick = (kind: string) =>
-  all
-    .filter((d) => d.path[0] === course && d.path[1] === kind && d.path.length > 2)
-    .sort((a, b) =>
-      (a.data.sidebar.order ?? 1e9) - (b.data.sidebar.order ?? 1e9) ||
-      a.data.title.localeCompare(b.data.title, 'zh-TW', { numeric: true }));
-const groups = [['筆記', pick('notes')], ['題目', pick('problems')]] as const;
+import { getNotes, ui, type Lang } from '../lib/notes';
+const { course, lang } = Astro.props as { course: string; lang: Lang };
+const t = ui[lang];
+const items = (await getNotes(lang)).entries.filter((e) => e.course === course);
+const groups = (['notes', 'problems'] as const)
+  .map((kind) => ({ label: t[kind], items: items.filter((e) => e.kind === kind) }))
+  .filter((g) => g.items.length > 0);
 ---
 
-{groups.filter(([, items]) => items.length > 0).map(([label, items]) => (
+{groups.length === 0 && <p>{t.empty}</p>}
+{groups.map((g) => (
   <section class="contents not-content">
-    <h2>{label}</h2>
+    <h2>{g.label}</h2>
     <ol>
-      {items.map((d, i) => (
-        <li><a href={`/${d.id}/`}>
+      {g.items.map((d, i) => (
+        <li><a href={d.href}>
           <span class="num">{i + 1}</span>
-          <span><b>{d.data.title}</b>{d.data.description && <small>{d.data.description}</small>}</span>
-          {d.data.difficulty && <span>{d.data.difficulty}</span>}
+          <span><b>{d.title}</b>{d.description && <small>{d.description}</small>}</span>
+          {d.difficulty && <span>{t.levels[d.difficulty]}</span>}
         </a></li>
       ))}
     </ol>

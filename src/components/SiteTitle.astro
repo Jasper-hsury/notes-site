@@ -1,8 +1,9 @@
 ---
 import site from '../../site.config.mjs';
+const en = Astro.locals.starlightRoute.locale === 'en';
 ---
 
-<a class="site-title" href="/"><span lang="la">{site.latinTitle}</span><b>{site.title}</b></a>
+<a class="site-title" href={en ? '/en/' : '/'}><span lang="la">{site.latinTitle}</span><b>{en ? site.en.title : site.title}</b></a>
 
 <style>
   a { display: flex; align-items: baseline; gap: 0.75rem; color: var(--sl-color-white); text-decoration: none; white-space: nowrap; }

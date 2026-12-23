@@ -11,23 +11,27 @@ const hasPages = (dir) =>
   fs.existsSync(new URL(dir, docs)) &&
   fs.readdirSync(new URL(dir, docs), { recursive: true }).some((f) => /\.mdx?$/.test(f));
 
+const titleOf = (src) => src.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1];
+
 // 每個有 index.md 的資料夾就是一科，名稱取自它的 title
 const sidebar = fs
   .readdirSync(docs, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && fs.existsSync(new URL(`${d.name}/index.md`, docs)))
+  .filter((d) => d.name !== 'en' && d.isDirectory() && fs.existsSync(new URL(`${d.name}/index.md`, docs)))
   .map(({ name }) => {
     const src = fs.readFileSync(new URL(`${name}/index.md`, docs), 'utf8');
-    const label = src.match(/^title:\s*["']?(.+?)["']?\s*$/m)?.[1] ?? name;
-    const items = [{ label: '課程總覽', slug: name }];
-    for (const [dir, text] of [['notes', '筆記'], ['problems', '題目']]) {
+    const label = titleOf(src) ?? name;
+    const enFile = new URL(`en/${name}/index.md`, docs);
+    const en = fs.existsSync(enFile) ? titleOf(fs.readFileSync(enFile, 'utf8')) : undefined;
+    const items = [{ label: '課程總覽', translations: { en: 'Overview' }, slug: name }];
+    for (const [dir, text, textEn] of [['notes', '筆記', 'Notes'], ['problems', '題目', 'Problems']]) {
       if (hasPages(`${name}/${dir}/`))
-        items.push({ label: text, items: [{ autogenerate: { directory: `${name}/${dir}` } }] });
+        items.push({ label: text, translations: { en: textEn }, items: [{ autogenerate: { directory: `${name}/${dir}` } }] });
     }
     const order = Number(src.match(/^\s+order:\s*(\d+)/m)?.[1] ?? Infinity);
-    return { order, label, items };
+    return { order, label, translations: en ? { en } : {}, collapsed: true, items };
   })
   .sort((a, b) => (a.order === b.order ? a.label.localeCompare(b.label, 'zh-TW') : a.order - b.order))
-  .map(({ label, items }) => ({ label, items }));
+  .map(({ order, ...group }) => group);
 
 export default defineConfig({
   site: site.url,
@@ -36,8 +40,8 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: site.title,
-      locales: { root: { label: '繁體中文', lang: 'zh-TW' } },
+      title: { 'zh-TW': site.title, en: site.en.title },
+      locales: { root: { label: '繁體中文', lang: 'zh-TW' }, en: { label: 'English', lang: 'en' } },
       customCss: [
         '@fontsource-variable/noto-serif-tc',
         '@fontsource-variable/eb-garamond',

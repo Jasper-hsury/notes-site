@@ -1,16 +1,18 @@
 ---
-interface Props { hash: string; file: string; dir: string; title: string; pages: { width: number; height: number }[] }
-const { hash, file, dir, title, pages } = Astro.props;
+import { ui, type Lang } from '../lib/notes';
+interface Props { lang: Lang; hash: string; file: string; dir: string; title: string; pages: { width: number; height: number }[] }
+const { lang, hash, file, dir, title, pages } = Astro.props;
+const t = ui[lang];
 const enc = (p: string) => p.split('/').map(encodeURIComponent).join('/');
 ---
 
-<section class="handwritten not-content" aria-label="手寫筆記">
-  <p class="bar"><span>手寫稿，共 {pages.length} 頁（點頁面可放大）</span><a href={`/pdf/${enc(file)}`} download>下載 PDF</a></p>
+<section class="handwritten not-content" aria-label={t.scan}>
+  <p class="bar"><span>{t.pages(pages.length)}</span><a href={`/pdf/${enc(file)}`} download>{t.download}</a></p>
   {pages.map((p, i) => {
     const src = `/pages/${enc(dir)}/${hash}-${i + 1}.webp`;
     return (
       <a href={src} target="_blank" rel="noopener">
-        <img src={src} width={p.width} height={p.height} loading="lazy" decoding="async" alt={`${title} 手寫稿第 ${i + 1} 頁`} />
+        <img src={src} width={p.width} height={p.height} loading="lazy" decoding="async" alt={t.page(title, i + 1)} />
       </a>
     );
   })}
