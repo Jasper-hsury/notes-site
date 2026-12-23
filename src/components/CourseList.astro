@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+const docs = await getCollection('docs');
+const rel = (d: any) => (d.filePath ?? '').replace(/^.*src\/content\/docs\//, '').split('/');
+const courses = docs.filter((d) => rel(d).length === 2 && rel(d)[1] === 'index.md').map((d) => {
+  const dir = rel(d)[0];
+  const count = (kind: string) => docs.filter((x) => rel(x)[0] === dir && rel(x)[1] === kind).length;
+  return { ...d, notes: count('notes'), problems: count('problems') };
+});
+---
+
+<ul class="courses not-content">
+  {courses.map((c) => (
+    <li>
+      <a href={`/${c.id}/`}>{c.data.title}</a>
+      <p>{c.data.description}</p>
+      <small>{c.notes} 篇筆記，{c.problems} 道題目</small>
+    </li>
+  ))}
+</ul>

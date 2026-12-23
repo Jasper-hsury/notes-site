@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.env
+# 由 PDF 自動產生
+public/pages/
+src/generated/

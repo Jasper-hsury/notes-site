@@ -1,0 +1,26 @@
+---
+import manifest from '../generated/pages.json';
+import Handwritten from './Handwritten.astro';
+import Comments from './Comments.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const key = (entry.filePath ?? '').replace(/^.*src\/content\/docs\//, '').replace(/\.mdx?$/, '');
+const pdf = (manifest as Record<string, any>)[key];
+const isProblem = key.split('/')[1] === 'problems';
+const isLeaf = key.split('/').length > 2;
+const { tags = [], difficulty } = entry.data;
+---
+
+<div class="sl-markdown-content">
+  {(difficulty || tags.length > 0) && (
+    <p class="note-meta">
+      {difficulty && <span class="difficulty">難度：{difficulty}</span>}
+      {tags.map((t: string) => <span>#{t}</span>)}
+    </p>
+  )}
+  <slot />
+  {pdf && (isProblem ? (
+    <details><summary>手寫過程與答案</summary><Handwritten {...pdf} dir={key} title={entry.data.title} /></details>
+  ) : <Handwritten {...pdf} dir={key} title={entry.data.title} />)}
+</div>
+{isLeaf && <Comments />}

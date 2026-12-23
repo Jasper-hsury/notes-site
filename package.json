@@ -1,0 +1,24 @@
+{
+  "name": "notes-site",
+  "version": "1.0.0",
+  "scripts": {
+    "pdf": "node scripts/pdf-to-images.mjs",
+    "dev": "npm run pdf && astro dev",
+    "build": "npm run pdf && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/starlight": "^0.43.4",
+    "@napi-rs/canvas": "^1.2.1",
+    "astro": "^7.5.3",
+    "katex": "^0.19.1",
+    "pdfjs-dist": "^6.5.438",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,23 @@
+:root {
+  --sl-font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --sl-color-accent-low: #d3e4ee;
+  --sl-color-accent: #1d5f85;
+  --sl-color-accent-high: #123d57;
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #12354a;
+  --sl-color-accent: #2b7ba8;
+  --sl-color-accent-high: #a9d3ea;
+}
+.sl-markdown-content .note-meta { margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+.sl-markdown-content .note-meta > * { margin: 0; }
+.difficulty { color: var(--sl-color-white); font-weight: 600; }
+.handwritten { margin-top: 1.5rem; }
+.handwritten .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.75rem; font-size: var(--sl-text-sm); }
+.handwritten a { color: var(--sl-color-text-accent); }
+.handwritten img { display: block; width: 100%; height: auto; margin-bottom: 1rem; background: #fff; border: 1px solid var(--sl-color-gray-5); }
+.comments { margin-top: 3rem; }
+.courses { margin-top: 1.5rem; list-style: none; padding: 0; border-top: 1px solid var(--sl-color-gray-5); }
+.courses li { padding: 1.25rem 0; border-bottom: 1px solid var(--sl-color-gray-5); }
+.courses a { font-size: var(--sl-text-h4); font-weight: 600; color: var(--sl-color-text-accent); }
+.courses small { color: var(--sl-color-gray-3); }
