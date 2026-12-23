@@ -23,8 +23,11 @@ const sidebar = fs
       if (hasPages(`${name}/${dir}/`))
         items.push({ label: text, items: [{ autogenerate: { directory: `${name}/${dir}` } }] });
     }
-    return { label, items };
-  });
+    const order = Number(src.match(/^\s+order:\s*(\d+)/m)?.[1] ?? Infinity);
+    return { order, label, items };
+  })
+  .sort((a, b) => (a.order === b.order ? a.label.localeCompare(b.label, 'zh-TW') : a.order - b.order))
+  .map(({ label, items }) => ({ label, items }));
 
 export default defineConfig({
   site: site.url,

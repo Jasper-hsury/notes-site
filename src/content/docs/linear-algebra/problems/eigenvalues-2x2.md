@@ -1,5 +1,6 @@
 ---
 title: 求 2×2 矩陣的特徵值
+date: 2026-12-22
 tags: [特徵值]
 difficulty: 易
 ---

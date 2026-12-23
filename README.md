@@ -12,6 +12,11 @@
 - 題目的手寫稿會自動收合；原始 PDF 可以被任何人下載。
 - 科目名稱與簡介在 `src/content/docs/<科目>/index.md`。
 
+## 主頁
+- 網站名稱、紅色大字和簡介：`site.config.mjs`。
+- 目次和篇數自動產生；科目順序用 `src/content/docs/<科目>/index.md` 的 `sidebar.order` 調整，數字小的在前。
+- 在筆記的 `.md` 加上 `date: 2026-12-23`，就會出現在「最近更新」（最多 3 篇）。
+
 ## 留言
 到 https://giscus.app 產生設定後，填入 `site.config.mjs`。
 

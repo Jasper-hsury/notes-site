@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import '@fontsource-variable/noto-serif-tc';
+import '@fontsource-variable/eb-garamond';
+import '@fontsource/im-fell-double-pica-sc';
+import site from '../../site.config.mjs';
+
+const docs = (await getCollection('docs')).map((d) => ({
+  ...d,
+  path: (d.filePath ?? '').replace(/^.*src\/content\/docs\//, '').split('/'),
+}));
+const pages = docs.filter((d) => d.path.length > 2);
+const courses = docs
+  .filter((d) => d.path.length === 2 && /^index\.mdx?$/.test(d.path[1]))
+  .map((d) => ({
+    title: d.data.title,
+    href: `/${d.id}/`,
+    order: d.data.sidebar.order ?? Infinity,
+    count: pages.filter((p) => p.path[0] === d.path[0]).length,
+  }))
+  .sort((a, b) => (a.order === b.order ? a.title.localeCompare(b.title, 'zh-TW') : a.order - b.order));
+const recent = pages
+  .filter((p) => p.data.date)
+  .sort((a, b) => +b.data.date! - +a.data.date!)
+  .slice(0, 3);
+
+const roman = (n: number) =>
+  ([[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']] as const).reduce((s, [v, r]) => {
+    while (n >= v) { s += r; n -= v; }
+    return s;
+  }, '');
+---
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+  </head>
+  <body>
+    <main class="book">
+      <header class="leaf cover">
+        <div>
+          <p class="latin" lang="la">{site.latinTitle}</p>
+          <h1>{site.title}</h1>
+        </div>
+        <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="100" cy="100" r="96" /><circle cx="100" cy="100" r="90" stroke-width="1" />
+          <path d="M22 145H178L100 10z" />
+          <path d="M100 10V145M22 145L139 77.5M178 145L61 77.5" stroke-width="1" />
+          <circle class="inner" cx="100" cy="100" r="45" stroke-width="2.5" />
+        </svg>
+        <p class="about">{site.description}</p>
+      </header>
+      <div class="leaf">
+        <nav aria-labelledby="toc">
+          <h2 id="toc">目次</h2>
+          <ol>
+            {courses.map((c, i) => (
+              <li><a href={c.href}><span class="num">{roman(i + 1)}</span><b>{c.title}</b><span>{c.count} 篇</span></a></li>
+            ))}
+          </ol>
+        </nav>
+        {recent.length > 0 && (
+          <section class="recent" aria-labelledby="recent">
+            <h2 id="recent">最近更新</h2>
+            <ul>{recent.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+          </section>
+        )}
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  * { box-sizing: border-box; }
+  :global(body) {
+    --ink: #1c1b19; --red: #ad1f1a; --rule: #b9bbb1;
+    margin: 0; min-height: 100vh; padding: 32px; display: grid; align-items: center;
+    background: #d9dbd2; color: var(--ink);
+    font: 18px/1.75 'EB Garamond Variable', 'Noto Serif TC Variable', 'Songti TC', serif;
+  }
+  h1, h2, p, ol, ul { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .book { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 1160px; margin: auto; background: #f5f6f1; }
+  .leaf { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 620px; padding: 48px 56px; }
+  .cover { align-items: center; text-align: center; border-right: 1px solid var(--rule); }
+  .latin { font: 400 clamp(64px, 8.6vw, 112px)/1 'IM Fell Double Pica SC', serif; letter-spacing: 0.04em; color: var(--red); }
+  h1 { margin-top: 10px; font-size: 32px; font-weight: 600; line-height: 1.4; letter-spacing: 0.14em; }
+  svg { width: 210px; }
+  .inner { stroke: var(--red); }
+  .about { max-width: 18em; text-wrap: balance; }
+  h2 { font-size: 22px; font-weight: 600; letter-spacing: 0.2em; color: var(--red); }
+  ol { margin-top: 18px; }
+  ol a { display: grid; grid-template-columns: 2.6em 1fr auto; align-items: baseline; padding: 11px 0; }
+  .num { font-size: 22px; color: var(--red); }
+  b { font-size: 25px; font-weight: 600; line-height: 1.4; }
+  ol a:hover b { color: var(--red); }
+  .recent { border-top: 1px solid; padding-top: 18px; }
+  .recent h2 { font-size: 18px; letter-spacing: 0; color: inherit; }
+  .recent ul { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
+  .recent a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 800px) {
+    :global(body) { padding: 0; align-items: start; background: #f5f6f1; }
+    .book { grid-template-columns: 1fr; }
+    .leaf { min-height: 0; padding: 36px 24px; gap: 24px; }
+    .cover { border-right: 0; border-bottom: 1px solid var(--rule); }
+    svg { width: 150px; }
+  }
+</style>
