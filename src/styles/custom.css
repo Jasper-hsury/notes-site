@@ -1,23 +1,75 @@
+/* 古書風：紙、墨、紅三色，和主頁一致 */
 :root {
-  --sl-font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
-  --sl-color-accent-low: #d3e4ee;
-  --sl-color-accent: #1d5f85;
-  --sl-color-accent-high: #123d57;
+  --sl-font: 'EB Garamond Variable', 'Noto Serif TC Variable', 'Songti TC', serif;
+  --sl-content-width: 46rem;
+  --sl-text-body: 1.125rem;
+  --sl-text-sm: 1rem;
+  --sl-text-xs: 0.9375rem;
+  --desk: #131311;
+  --sl-color-white: #f1efe6;
+  --sl-color-gray-1: #e6e3d8;
+  --sl-color-gray-2: #cfccc0;
+  --sl-color-gray-3: #a5a297;
+  --sl-color-gray-4: #6b6960;
+  --sl-color-gray-5: #45443d;
+  --sl-color-gray-6: #2a2925;
+  --sl-color-black: #1d1c19;
+  --sl-color-accent-low: #4a1512;
+  --sl-color-accent: #ad1f1a;
+  --sl-color-accent-high: #ee8f84;
 }
-:root[data-theme='dark'] {
-  --sl-color-accent-low: #12354a;
-  --sl-color-accent: #2b7ba8;
-  --sl-color-accent-high: #a9d3ea;
+:root[data-theme='light'] {
+  --desk: #d9dbd2;
+  --sl-color-white: #1c1b19;
+  --sl-color-gray-1: #262521;
+  --sl-color-gray-2: #35332e;
+  --sl-color-gray-3: #5b594f;
+  --sl-color-gray-4: #85837a;
+  --sl-color-gray-5: #b9bbb1;
+  --sl-color-gray-6: #dfe1d8;
+  --sl-color-gray-7: #ebece6;
+  --sl-color-black: #f5f6f1;
+  --sl-color-accent-low: #f0d9d3;
+  --sl-color-accent: #ad1f1a;
+  --sl-color-accent-high: #7c1511;
 }
-.sl-markdown-content .note-meta { margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+:root { --sl-color-bg-nav: var(--sl-color-black) !important; --sl-color-bg-sidebar: var(--desk) !important; --sl-color-hairline-shade: var(--sl-color-gray-5) !important; }
+
+/* 書名 */
+h1#_top { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.35; letter-spacing: 0.08em; text-wrap: balance; }
+.content-panel + .content-panel { border-top-color: var(--sl-color-white); }
+.sl-markdown-content :is(h2, h3):not(:where(.not-content *)) { color: var(--sl-color-text-accent); letter-spacing: 0.08em; font-size: 1.5rem; }
+
+/* 側邊欄：目前頁面用紅字，不用色塊 */
+.sidebar-content .large { letter-spacing: 0.06em; }
+.sidebar-content ul ul li { border-inline-start: 0; }
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:is(:hover, :focus) { background: none; color: var(--sl-color-text-accent); font-weight: 700; }
+
+/* 科目目次 */
+.contents { margin-top: 2.5rem; }
+.contents h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: 0.2em; color: var(--sl-color-text-accent); }
+.contents ol { list-style: none; padding: 0; margin-top: 0.5rem; }
+.contents a { display: grid; grid-template-columns: 2.4em 1fr auto; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--sl-color-gray-5); color: var(--sl-color-white); text-decoration: none; }
+.contents .num { color: var(--sl-color-text-accent); font-size: 1.25rem; }
+.contents b { font-size: 1.3125rem; font-weight: 600; line-height: 1.5; }
+.contents a:hover b { color: var(--sl-color-text-accent); }
+.contents small { display: block; font-size: 1rem; color: var(--sl-color-gray-3); }
+
+/* 標籤與難度 */
+.sl-markdown-content .note-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-bottom: 1rem; color: var(--sl-color-gray-3); font-size: 1rem; }
 .sl-markdown-content .note-meta > * { margin: 0; }
-.difficulty { color: var(--sl-color-white); font-weight: 600; }
+.difficulty { color: var(--sl-color-text-accent); font-weight: 600; }
+
+/* 提示與答案 */
+.sl-markdown-content details:not(:where(.not-content *)) { margin-top: 0; padding: 0.7rem 0; border: 0; border-bottom: 1px solid var(--sl-color-gray-5); }
+.sl-markdown-content :not(details) + details { margin-top: 1.5rem; border-top: 1px solid var(--sl-color-white); }
+.sl-markdown-content summary:not(:where(.not-content *)) { margin: 0; padding: 0; font-size: 1.1875rem; font-weight: 600; color: var(--sl-color-white); }
+.sl-markdown-content details[open] > summary { color: var(--sl-color-text-accent); }
+
+/* 手寫稿 */
 .handwritten { margin-top: 1.5rem; }
-.handwritten .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.75rem; font-size: var(--sl-text-sm); }
+.handwritten .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.75rem; font-size: 1rem; }
 .handwritten a { color: var(--sl-color-text-accent); }
 .handwritten img { display: block; width: 100%; height: auto; margin-bottom: 1rem; background: #fff; border: 1px solid var(--sl-color-gray-5); }
 .comments { margin-top: 3rem; }
-.courses { margin-top: 1.5rem; list-style: none; padding: 0; border-top: 1px solid var(--sl-color-gray-5); }
-.courses li { padding: 1.25rem 0; border-bottom: 1px solid var(--sl-color-gray-5); }
-.courses a { font-size: var(--sl-text-h4); font-weight: 600; color: var(--sl-color-text-accent); }
-.courses small { color: var(--sl-color-gray-3); }

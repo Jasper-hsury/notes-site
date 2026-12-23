@@ -38,8 +38,19 @@ export default defineConfig({
     starlight({
       title: site.title,
       locales: { root: { label: '繁體中文', lang: 'zh-TW' } },
-      customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
-      components: { MarkdownContent: './src/components/MarkdownContent.astro' },
+      customCss: [
+        '@fontsource-variable/noto-serif-tc',
+        '@fontsource-variable/eb-garamond',
+        '@fontsource-variable/eb-garamond/wght-italic.css',
+        '@fontsource/im-fell-double-pica-sc',
+        'katex/dist/katex.min.css',
+        './src/styles/custom.css'],
+      components: {
+        MarkdownContent: './src/components/MarkdownContent.astro',
+        SiteTitle: './src/components/SiteTitle.astro',
+      },
+      // 打字的長文想要「本頁內容」，在該篇加上 tableOfContents: true
+      tableOfContents: false,
       sidebar,
     }),
   ],

@@ -2,12 +2,14 @@
 import manifest from '../generated/pages.json';
 import Handwritten from './Handwritten.astro';
 import Comments from './Comments.astro';
+import CourseContents from './CourseContents.astro';
 
 const { entry } = Astro.locals.starlightRoute;
 const key = (entry.filePath ?? '').replace(/^.*src\/content\/docs\//, '').replace(/\.mdx?$/, '');
 const pdf = (manifest as Record<string, any>)[key];
 const isProblem = key.split('/')[1] === 'problems';
 const isLeaf = key.split('/').length > 2;
+const isCourse = /^[^/]+\/index$/.test(key);
 const { tags = [], difficulty } = entry.data;
 ---
 
@@ -19,6 +21,7 @@ const { tags = [], difficulty } = entry.data;
     </p>
   )}
   <slot />
+  {isCourse && <CourseContents course={key.split('/')[0]} />}
   {pdf && (isProblem ? (
     <details><summary>手寫過程與答案</summary><Handwritten {...pdf} dir={key} title={entry.data.title} /></details>
   ) : <Handwritten {...pdf} dir={key} title={entry.data.title} />)}
