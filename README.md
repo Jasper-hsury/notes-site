@@ -18,7 +18,15 @@
 | 應用力學 | `applied-mechanics` |
 | 電子一 | `electronics-1` |
 | 熱流二 | `thermal-fluids-2` |
+| 數學解釋或證明 | `math-explanations-and-proofs` |
 
+- 長筆記可以在 `.md` 開頭加章節目錄，`page` 是 PDF 頁碼（中英文各寫一份）：
+  ```yaml
+  outline:
+    - { page: 2, title: "第 1 章　應力與應變" }
+    - { page: 4, title: "第 2 章　熱應力" }
+  ```
+- 想讓別的說法也搜尋得到，加上 `aliases: ["戴維寧", "諾頓"]`；這些字不會顯示在頁面上。
 - 單一 PDF 上限 25 MiB。
 - 題目的手寫稿會自動收合；原始 PDF 可以被任何人下載。
 - 科目名稱與簡介在 `src/content/docs/<科目>/index.md`。

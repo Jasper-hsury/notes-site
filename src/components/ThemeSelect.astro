@@ -1,0 +1,38 @@
+---
+// 顯示要切換過去的模式：淺色時顯示月亮，深色時顯示太陽。沒按過就跟隨系統
+import { Icon } from '@astrojs/starlight/components';
+// 主頁不是 Starlight 頁面，語言由 lang 傳入
+const en = (Astro.props.lang ?? Astro.locals.starlightRoute.locale) === 'en';
+---
+
+<button type="button" data-theme-toggle>
+  <span class="to-dark"><Icon name="moon" size="1.25rem" /><span class="sr-only">{en ? 'Switch to dark mode' : '切換為深色模式'}</span></span>
+  <span class="to-light"><Icon name="sun" size="1.25rem" /><span class="sr-only">{en ? 'Switch to light mode' : '切換為淺色模式'}</span></span>
+</button>
+
+<style>
+  button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; background: none; color: var(--sl-color-gray-2); cursor: pointer; }
+  .to-dark, .to-light { display: grid; }
+  button:hover { color: var(--sl-color-text-accent); }
+  :global([data-theme='dark']) .to-dark, :global([data-theme='light']) .to-light { display: none; }
+</style>
+
+<script>
+  const key = 'starlight-theme';
+  const root = document.documentElement;
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) =>
+    button.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      localStorage.setItem(key, theme);
+    })
+  );
+  // 按「上一頁」回來時，頁面可能是舊的快取，重新套用選擇
+  addEventListener('pageshow', (e) => {
+    const stored = localStorage.getItem(key);
+    if (e.persisted && stored) root.dataset.theme = stored;
+  });
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (!localStorage.getItem(key)) root.dataset.theme = e.matches ? 'light' : 'dark';
+  });
+</script>

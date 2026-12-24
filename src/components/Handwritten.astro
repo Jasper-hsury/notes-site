@@ -1,19 +1,78 @@
 ---
 import { ui, type Lang } from '../lib/notes';
-interface Props { lang: Lang; hash: string; file: string; dir: string; title: string; pages: { width: number; height: number }[] }
-const { lang, hash, file, dir, title, pages } = Astro.props;
+interface Props {
+  lang: Lang; hash: string; file: string; dir: string; title: string;
+  pages: { width: number; height: number }[];
+  outline: { page: number; title: string }[];
+}
+const { lang, hash, file, dir, title, pages, outline } = Astro.props;
 const t = ui[lang];
 const enc = (p: string) => p.split('/').map(encodeURIComponent).join('/');
+for (const { page } of outline) {
+  if (page > pages.length) throw new Error(`${file}：outline 寫了第 ${page} 頁，但 PDF 只有 ${pages.length} 頁`);
+}
+const heading = (n: number) => outline.find((o) => o.page === n)?.title;
 ---
 
 <section class="handwritten not-content" aria-label={t.scan}>
-  <p class="bar"><span>{t.pages(pages.length)}</span><a href={`/pdf/${enc(file)}`} download>{t.download}</a></p>
+  {outline.length > 0 && (
+    <nav class="outline" aria-label={t.outline}>
+      <ol>
+        {outline.map((o) => <li><a href={`#page-${o.page}`}><span>{o.title}</span><span class="num">{o.page}</span></a></li>)}
+      </ol>
+    </nav>
+  )}
+  <div class="bar">
+    {pages.length > 1 ? (
+      <select data-page-jump aria-label={t.jump}>
+        {pages.map((_, i) => <option value={i + 1}>{`${i + 1} / ${pages.length}`}{heading(i + 1) && `　${heading(i + 1)}`}</option>)}
+      </select>
+    ) : <span>{t.pages(pages.length)}</span>}
+    <a href={`/pdf/${enc(file)}`} download>{t.download}</a>
+  </div>
   {pages.map((p, i) => {
     const src = `/pages/${enc(dir)}/${hash}-${i + 1}.webp`;
     return (
-      <a href={src} target="_blank" rel="noopener">
+      <a class="page" id={`page-${i + 1}`} href={src} target="_blank" rel="noopener">
         <img src={src} width={p.width} height={p.height} loading="lazy" decoding="async" alt={t.page(title, i + 1)} />
       </a>
     );
   })}
 </section>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>('[data-page-jump]');
+  const pages = [...document.querySelectorAll<HTMLElement>('.handwritten .page')];
+
+  // 題目的手寫稿預設收合；網址帶頁碼時先展開再捲過去
+  const openFromHash = () => {
+    const target = pages.find((p) => `#${p.id}` === location.hash);
+    const details = target?.closest('details');
+    if (target && details && !details.open) {
+      details.open = true;
+      target.scrollIntoView();
+    }
+  };
+  openFromHash();
+  addEventListener('hashchange', openFromHash);
+
+  if (select) {
+    select.addEventListener('change', () => {
+      const target = pages[Number(select.value) - 1];
+      history.replaceState(null, '', `#${target.id}`);
+      target.scrollIntoView();
+    });
+    // 捲動時同步顯示目前頁碼：以跳頁列下方的位置為準
+    let queued = false;
+    const sync = () => {
+      queued = false;
+      const line = select.getBoundingClientRect().bottom + innerHeight * 0.25;
+      const current = pages.findLastIndex((p) => p.getBoundingClientRect().top <= line);
+      select.value = String(Math.max(current, 0) + 1);
+    };
+    addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(sync); }
+    }, { passive: true });
+    sync();
+  }
+</script>

@@ -52,10 +52,18 @@ export default defineConfig({
       components: {
         MarkdownContent: './src/components/MarkdownContent.astro',
         SiteTitle: './src/components/SiteTitle.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+        LanguageSelect: './src/components/LanguageSelect.astro',
       },
       // 打字的長文想要「本頁內容」，在該篇加上 tableOfContents: true
       tableOfContents: false,
       sidebar,
+      routeMiddleware: './src/routeData.ts',
+      // 給不支援 SVG 圖示的瀏覽器與手機主畫面
+      head: [
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+      ],
     }),
   ],
 });

@@ -11,7 +11,7 @@ const t = ui[lang];
 const key = keyOf(entry.filePath); // 中英文頁面共用同一份 PDF
 const pdf = (manifest as Record<string, any>)[key];
 const [course, kind, ...rest] = key.split('/');
-const { tags = [], difficulty, title } = entry.data;
+const { tags = [], difficulty, title, outline = [], aliases = [] } = entry.data;
 ---
 
 <div class="sl-markdown-content">
@@ -21,10 +21,11 @@ const { tags = [], difficulty, title } = entry.data;
       {tags.map((tag: string) => <span>#{tag}</span>)}
     </p>
   )}
+  {aliases.length > 0 && <span data-aliases={aliases.join('、')} data-pagefind-index-attrs="data-aliases"></span>}
   <slot />
   {kind === 'index' && <CourseContents course={course} lang={lang} />}
   {pdf && (kind === 'problems' ? (
-    <details><summary>{t.solution}</summary><Handwritten {...pdf} lang={lang} dir={key} title={title} /></details>
-  ) : <Handwritten {...pdf} lang={lang} dir={key} title={title} />)}
+    <details><summary>{t.solution}</summary><Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} /></details>
+  ) : <Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} />)}
 </div>
 {rest.length > 0 && <Comments />}
