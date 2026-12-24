@@ -35,6 +35,10 @@
 }
 :root { --sl-color-bg-nav: var(--sl-color-black) !important; --sl-color-bg-sidebar: var(--desk) !important; --sl-color-hairline-shade: var(--sl-color-gray-5) !important; }
 
+/* 右上角按鈕靠攏，並拿掉沒有社群連結時多出的分隔線 */
+.right-group { gap: 0.25rem !important; }
+.right-group .social-icons { display: none; }
+
 /* 書名 */
 h1#_top { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.35; letter-spacing: 0.08em; text-wrap: balance; }
 .content-panel + .content-panel { border-top-color: var(--sl-color-white); }
@@ -69,7 +73,16 @@ h1#_top { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.35; letter-spacin
 
 /* 手寫稿 */
 .handwritten { margin-top: 1.5rem; }
-.handwritten .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.75rem; font-size: 1rem; }
+.handwritten .outline { margin-bottom: 1.5rem; border-top: 1px solid var(--sl-color-white); }
+.handwritten .outline ol { list-style: none; margin: 0; padding: 0; }
+.handwritten .outline a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--sl-color-gray-5); color: var(--sl-color-white); text-decoration: none; }
+.handwritten .outline a:hover { color: var(--sl-color-text-accent); }
+.handwritten .outline .num { color: var(--sl-color-text-accent); }
+/* 跳頁列：捲動時固定在頁首下方 */
+.handwritten .bar { position: sticky; top: var(--sl-nav-height); z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; margin-bottom: 0.75rem; background: var(--sl-color-bg); border-bottom: 1px solid var(--sl-color-gray-5); font-size: 1rem; }
+.handwritten .bar a { flex-shrink: 0; }
+.handwritten select { min-width: 0; max-width: 100%; padding: 0.35rem 0.25rem; border: 0; background: var(--sl-color-bg); color: var(--sl-color-white); font: inherit; text-overflow: ellipsis; cursor: pointer; }
+.handwritten .page { display: block; scroll-margin-top: 2.25rem; }
 .handwritten a { color: var(--sl-color-text-accent); }
 .handwritten img { display: block; width: 100%; height: auto; margin-bottom: 1rem; background: #fff; border: 1px solid var(--sl-color-gray-5); }
 .comments { margin-top: 3rem; }

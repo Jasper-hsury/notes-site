@@ -1,4 +1,8 @@
 ---
+import '../styles/custom.css';
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
+import ThemeSelect from './ThemeSelect.astro';
 import { getNotes, ui, type Lang } from '../lib/notes';
 import '@fontsource-variable/noto-serif-tc';
 import '@fontsource-variable/eb-garamond';
@@ -23,11 +27,17 @@ const roman = (n: number) =>
 ---
 
 <!doctype html>
-<html lang={lang === 'en' ? 'en' : 'zh-Hant-TW'}>
+<html lang={lang === 'en' ? 'en' : 'zh-TW'} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* 與 Starlight 內頁相同的樣式優先順序，要放在其他樣式之前 */}
+    <style is:inline>@layer starlight.base, starlight.reset, starlight.core, starlight.content, starlight.components, starlight.utils;</style>
+    <ThemeProvider />
     <meta name="description" content={description} />
     <link rel="alternate" hreflang="zh-TW" href="/" />
     <link rel="alternate" hreflang="en" href="/en/" />
@@ -53,7 +63,11 @@ const roman = (n: number) =>
         <nav aria-labelledby="toc">
           <div class="head">
             <h2 id="toc">{t.contents}</h2>
-            {lang === 'en' ? <a href="/" lang="zh-TW">中文</a> : <a href="/en/" lang="en">English</a>}
+            <div class="tools">
+              <Search />
+              <ThemeSelect lang={lang} />
+              {lang === 'en' ? <a href="/" hreflang="zh-TW" lang="zh-TW" aria-label="中，切換為中文">中</a> : <a href="/en/" hreflang="en" lang="en" aria-label="EN, switch to English">EN</a>}
+            </div>
           </div>
           <ol>
             {courses.map((c, i) => (
@@ -74,28 +88,55 @@ const roman = (n: number) =>
 
 <style>
   * { box-sizing: border-box; }
+  /* 顏色沿用 custom.css；這裡補上搜尋視窗需要、平常由 Starlight 內頁提供的變數 */
+  :global(:root) {
+    color-scheme: dark;
+    --sl-color-text: var(--sl-color-gray-2);
+    --sl-color-text-accent: var(--sl-color-accent-high);
+    --sl-color-text-invert: var(--sl-color-accent-low);
+    --sl-color-backdrop-overlay: rgb(0 0 0 / 0.6);
+    --sl-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.25);
+    --sl-text-xl: 1.25rem;
+    --__sl-font: var(--sl-font);
+  }
+  :global(:root[data-theme='light']) {
+    color-scheme: light;
+    --sl-color-text-accent: var(--sl-color-accent);
+    --sl-color-text-invert: var(--sl-color-black);
+    --sl-color-backdrop-overlay: rgb(60 60 55 / 0.6);
+  }
   :global(body) {
-    --ink: #1c1b19; --red: #ad1f1a; --rule: #b9bbb1;
+    --ink: var(--sl-color-white); --paper: var(--sl-color-black); --red: var(--sl-color-text-accent); --rule: var(--sl-color-gray-5);
     margin: 0; min-height: 100vh; padding: 32px; display: grid; align-items: center;
-    background: #d9dbd2; color: var(--ink);
+    background: var(--desk); color: var(--ink);
     font: 18px/1.75 'EB Garamond Variable', 'Noto Serif TC Variable', 'Songti TC', serif;
   }
   h1, h2, p, ol, ul { margin: 0; padding: 0; }
   ol, ul { list-style: none; }
   a { color: inherit; text-decoration: none; }
   a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-  .book { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 1160px; margin: auto; background: #f5f6f1; }
+  .book { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 1160px; margin: auto; background: var(--paper); }
   .leaf { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 620px; padding: 48px 56px; }
   .cover { align-items: center; text-align: center; border-right: 1px solid var(--rule); }
   .latin { font: 400 clamp(64px, 8.6vw, 112px)/1 'IM Fell Double Pica SC', serif; letter-spacing: 0.04em; color: var(--red); }
   h1 { margin-top: 10px; font-size: 32px; font-weight: 600; line-height: 1.4; letter-spacing: 0.14em; }
-  svg { width: 210px; }
+  .cover svg { width: 210px; }
   .inner { stroke: var(--red); }
   .about { max-width: 18em; text-wrap: balance; }
   h2 { font-size: 22px; font-weight: 600; letter-spacing: 0.2em; color: var(--red); }
-  .head { display: flex; justify-content: space-between; align-items: baseline; }
-  .head a { text-decoration: underline; text-underline-offset: 4px; }
-  .head a:hover { color: var(--red); }
+  .head, .tools { display: flex; align-items: center; }
+  .head { justify-content: space-between; }
+  .tools { gap: 4px; margin-right: -10px; }
+  .tools > a { display: grid; place-items: center; min-width: 40px; height: 40px; color: var(--sl-color-gray-2); font-size: 17px; font-weight: 600; }
+  .tools > a:hover { color: var(--red); }
+  /* 主頁的搜尋只留放大鏡 */
+  .tools :global(button[data-open-modal]) { width: 40px; height: 40px; padding: 0; justify-content: center; border: 0; background: none; color: var(--sl-color-gray-2); font-size: 20px; }
+  .tools :global(button[data-open-modal]:hover) { color: var(--red); }
+  .tools :global(button[data-open-modal] > :not(svg)) { display: none !important; }
+  .tools :global(.sr-only) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tools :global(.dialog-frame) { display: flex; }
+  .tools :global(button[data-close-modal]) { display: flex; font: inherit; }
+  @media (min-width: 50rem) { .tools :global(button[data-close-modal]) { display: none; } }
   :lang(en) h1, :lang(en) h2 { letter-spacing: 0.04em; }
   ol { margin-top: 18px; }
   ol a { display: grid; grid-template-columns: 2.9em 1fr auto; align-items: baseline; padding: 11px 0; }
@@ -107,10 +148,10 @@ const roman = (n: number) =>
   .recent ul { display: flex; flex-wrap: wrap; gap: 0 1.5em; }
   .recent a:hover { text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 800px) {
-    :global(body) { padding: 0; align-items: start; background: #f5f6f1; }
+    :global(body) { padding: 0; align-items: start; background: var(--paper); }
     .book { grid-template-columns: 1fr; }
     .leaf { min-height: 0; padding: 36px 24px; gap: 24px; }
     .cover { border-right: 0; border-bottom: 1px solid var(--rule); }
-    svg { width: 150px; }
+    .cover svg { width: 150px; }
   }
 </style>

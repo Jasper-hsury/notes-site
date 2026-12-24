@@ -1,0 +1,13 @@
+---
+// 顯示要切換過去的語言：中文頁顯示 EN，英文頁顯示「中」
+const en = Astro.locals.starlightRoute.locale === 'en';
+const path = /^\/404\b/.test(Astro.url.pathname) ? '/' : Astro.url.pathname; // 404 沒有英文版，改連首頁
+const href = en ? path.replace(/^\/en(?=\/|$)/, '') || '/' : `/en${path}`;
+---
+
+<a href={href} hreflang={en ? 'zh-TW' : 'en'} lang={en ? 'zh-TW' : 'en'} aria-label={en ? '中，切換為中文' : 'EN, switch to English'}>{en ? '中' : 'EN'}</a>
+
+<style>
+  a { display: grid; place-items: center; min-width: 2.5rem; height: 2.5rem; color: var(--sl-color-gray-2); font-size: 1.0625rem; font-weight: 600; text-decoration: none; }
+  a:hover { color: var(--sl-color-text-accent); }
+</style>

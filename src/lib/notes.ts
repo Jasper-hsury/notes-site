@@ -10,6 +10,7 @@ export const ui = {
     solution: '手寫過程與答案', scan: '手寫稿',
     pages: (n: number) => `手寫稿，共 ${n} 頁（點頁面可放大）`,
     page: (t: string, n: number) => `${t} 手寫稿第 ${n} 頁`,
+    outline: '章節目錄', jump: '跳到頁碼', search: '搜尋',
     download: '下載 PDF',
   },
   en: {
@@ -19,6 +20,7 @@ export const ui = {
     solution: 'Handwritten solution', scan: 'Handwritten notes',
     pages: (n: number) => `Handwritten, ${n} ${n === 1 ? 'page' : 'pages'} (select a page to enlarge)`,
     page: (t: string, n: number) => `${t}, handwritten page ${n}`,
+    outline: 'Chapters', jump: 'Jump to page', search: 'Search',
     download: 'Download PDF',
   },
 } as const;
