@@ -1,5 +1,5 @@
 ---
-title: "Thermal-Fluid Sciences II: Fluid Mechanics"
+title: "Fluid Mechanics Notes"
 description: "Fluid properties, fluid statics, the Bernoulli equation and control volume analysis"
 tags: ["fluid mechanics", "fluid statics", "Bernoulli equation", "Reynolds transport theorem", "control volume"]
 outline:

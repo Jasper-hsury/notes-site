@@ -1,7 +1,7 @@
 # 我的知識筆記
 
 ## 新增手寫筆記
-1. 把 PDF 放到 `public/pdf/<科目>/notes/`（題目放 `public/pdf/<科目>/problems/`）。
+1. 把 PDF 放到 `public/pdf/<科目>/notes/`（題目放 `problems/`，計算紙放 `scratch/`）。
 2. 推上 GitHub，網站建置時會自動把 PDF 轉成逐頁圖片並建立頁面。
 3. （建議）在 `src/content/docs/` 的相同路徑新增同名 `.md`，寫標題、摘要和標籤。手寫內容搜尋不到，搜尋靠的是這些文字。
 
@@ -12,12 +12,15 @@
 |---|---|
 | 微積分 | `calculus` |
 | 工程數學 | `engineering-mathematics` |
-| 熱流一 | `thermal-fluids-1` |
+| 熱力學 | `thermodynamics` |
 | 電路學 | `circuits` |
 | 材料力學 | `mechanics-of-materials` |
 | 應用力學 | `applied-mechanics` |
 | 電子一 | `electronics-1` |
-| 熱流二 | `thermal-fluids-2` |
+| 流體力學 | `fluid-mechanics` |
+| 控制系統一 | `control-systems-1` |
+| 電磁學 | `electromagnetism` |
+| 系統動態 | `system-dynamics` |
 | 數學解釋或證明 | `math-explanations-and-proofs` |
 
 - 長筆記可以在 `.md` 開頭加章節目錄，`page` 是 PDF 頁碼（中英文各寫一份）：
@@ -28,6 +31,7 @@
   ```
 - 想讓別的說法也搜尋得到，加上 `aliases: ["戴維寧", "諾頓"]`；這些字不會顯示在頁面上。
 - 單一 PDF 上限 25 MiB。
+- 下載檔名自動產生：中文是「科目名稱筆記／題目／計算紙」，英文是 `Subject Name note`／`problems`／`scratch paper`；同一科同一類有好幾份時，改用各篇標題。
 - 題目的手寫稿會自動收合；原始 PDF 可以被任何人下載。
 - 科目名稱與簡介在 `src/content/docs/<科目>/index.md`。
 
