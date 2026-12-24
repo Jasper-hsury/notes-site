@@ -1,0 +1,11 @@
+# 舊網址轉到新網址（Cloudflare Pages）
+/thermal-fluids-1 /thermodynamics/ 301
+/thermal-fluids-1/* /thermodynamics/:splat 301
+/en/thermal-fluids-1 /en/thermodynamics/ 301
+/en/thermal-fluids-1/* /en/thermodynamics/:splat 301
+/pdf/thermal-fluids-1/* /pdf/thermodynamics/:splat 301
+/thermal-fluids-2 /fluid-mechanics/ 301
+/thermal-fluids-2/* /fluid-mechanics/:splat 301
+/en/thermal-fluids-2 /en/fluid-mechanics/ 301
+/en/thermal-fluids-2/* /en/fluid-mechanics/:splat 301
+/pdf/thermal-fluids-2/* /pdf/fluid-mechanics/:splat 301

@@ -1,5 +1,5 @@
 ---
-title: "Thermal-Fluid Sciences I: Thermodynamics"
+title: "Thermodynamics Notes"
 description: "Thermodynamic properties, the first and second laws, entropy, and power and refrigeration cycles"
 tags: ["thermodynamics", "first law", "second law", "entropy", "power cycles", "refrigeration cycles"]
 outline:

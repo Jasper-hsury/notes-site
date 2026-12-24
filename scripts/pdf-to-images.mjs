@@ -1,4 +1,4 @@
-// public/pdf/<科目>/<notes|problems>/<檔名>.pdf
+// public/pdf/<科目>/<notes|problems|scratch>/<檔名>.pdf
 //   -> public/pages/... 逐頁 WebP
 //   -> 沒有對應的 .md 時，自動建立一頁
 import { createHash } from 'node:crypto';
@@ -26,8 +26,8 @@ const files = fs.existsSync(pdfRoot)
 for (const file of files) {
   const key = file.replace(/\.pdf$/i, '').split(path.sep).join('/');
   const [course, kind, ...rest] = key.split('/');
-  if (!['notes', 'problems'].includes(kind) || !rest.length)
-    throw new Error(`${file}：請放在 public/pdf/<科目>/notes/ 或 public/pdf/<科目>/problems/`);
+  if (!['notes', 'problems', 'scratch'].includes(kind) || !rest.length)
+    throw new Error(`${file}：請放在 public/pdf/<科目>/ 底下的 notes/、problems/ 或 scratch/`);
 
   const data = fs.readFileSync(path.join(pdfRoot, file));
   if (data.length > LIMIT)

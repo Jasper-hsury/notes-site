@@ -1,5 +1,5 @@
 ---
-title: 熱流二
+title: Fluid Mechanics
 sidebar:
   order: 8
 ---

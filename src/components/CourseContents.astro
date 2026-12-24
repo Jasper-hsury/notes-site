@@ -1,10 +1,10 @@
 ---
-// 科目首頁的目次：自動列出這一科的筆記和題目
+// 科目首頁的目次：自動列出這一科的筆記、題目和計算紙
 import { getNotes, ui, type Lang } from '../lib/notes';
 const { course, lang } = Astro.props as { course: string; lang: Lang };
 const t = ui[lang];
 const items = (await getNotes(lang)).entries.filter((e) => e.course === course);
-const groups = (['notes', 'problems'] as const)
+const groups = (['notes', 'problems', 'scratch'] as const)
   .map((kind) => ({ label: t[kind], items: items.filter((e) => e.kind === kind) }))
   .filter((g) => g.items.length > 0);
 ---

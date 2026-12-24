@@ -1,6 +1,6 @@
 ---
 import manifest from '../generated/pages.json';
-import { keyOf, ui, type Lang } from '../lib/notes';
+import { downloadName, keyOf, ui, type Lang } from '../lib/notes';
 import Handwritten from './Handwritten.astro';
 import Comments from './Comments.astro';
 import CourseContents from './CourseContents.astro';
@@ -10,6 +10,7 @@ const lang: Lang = locale === 'en' ? 'en' : 'zh';
 const t = ui[lang];
 const key = keyOf(entry.filePath); // 中英文頁面共用同一份 PDF
 const pdf = (manifest as Record<string, any>)[key];
+const download = pdf && await downloadName(key, lang);
 const [course, kind, ...rest] = key.split('/');
 const { tags = [], difficulty, title, outline = [], aliases = [] } = entry.data;
 ---
@@ -25,7 +26,7 @@ const { tags = [], difficulty, title, outline = [], aliases = [] } = entry.data;
   <slot />
   {kind === 'index' && <CourseContents course={course} lang={lang} />}
   {pdf && (kind === 'problems' ? (
-    <details><summary>{t.solution}</summary><Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} /></details>
-  ) : <Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} />)}
+    <details><summary>{t.solution}</summary><Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} download={download} /></details>
+  ) : <Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} download={download} />)}
 </div>
 {rest.length > 0 && <Comments />}

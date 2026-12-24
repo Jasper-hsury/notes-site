@@ -1,11 +1,11 @@
 ---
 import { ui, type Lang } from '../lib/notes';
 interface Props {
-  lang: Lang; hash: string; file: string; dir: string; title: string;
+  lang: Lang; hash: string; file: string; dir: string; title: string; download: string;
   pages: { width: number; height: number }[];
   outline: { page: number; title: string }[];
 }
-const { lang, hash, file, dir, title, pages, outline } = Astro.props;
+const { lang, hash, file, dir, title, pages, outline, download } = Astro.props;
 const t = ui[lang];
 const enc = (p: string) => p.split('/').map(encodeURIComponent).join('/');
 for (const { page } of outline) {
@@ -28,7 +28,7 @@ const heading = (n: number) => outline.find((o) => o.page === n)?.title;
         {pages.map((_, i) => <option value={i + 1}>{`${i + 1} / ${pages.length}`}{heading(i + 1) && `　${heading(i + 1)}`}</option>)}
       </select>
     ) : <span>{t.pages(pages.length)}</span>}
-    <a href={`/pdf/${enc(file)}`} download>{t.download}</a>
+    <a href={`/pdf/${enc(file)}`} download={download}>{t.download}</a>
   </div>
   {pages.map((p, i) => {
     const src = `/pages/${enc(dir)}/${hash}-${i + 1}.webp`;
