@@ -54,13 +54,16 @@ export default defineConfig({
         SiteTitle: './src/components/SiteTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
         LanguageSelect: './src/components/LanguageSelect.astro',
+        MobileMenuToggle: './src/components/MobileMenuToggle.astro',
       },
       // 打字的長文想要「本頁內容」，在該篇加上 tableOfContents: true
       tableOfContents: false,
       sidebar,
       routeMiddleware: './src/routeData.ts',
-      // 給不支援 SVG 圖示的瀏覽器與手機主畫面
       head: [
+        // 先固定樣式層的順序，否則正式 build 後 reset 會蓋掉版面設定，內容會跑到左邊
+        { tag: 'style', content: '@layer starlight.base, starlight.reset, starlight.core, starlight.content, starlight.components, starlight.utils;' },
+        // 給不支援 SVG 圖示的瀏覽器與手機主畫面
         { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
       ],
