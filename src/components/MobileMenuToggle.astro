@@ -1,0 +1,44 @@
+---
+// 選單按鈕：打開時三條線轉成 ✕，關閉時轉回來
+---
+
+<button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="sr-only">{Astro.locals.t('menuButton.accessibleLabel')}</span>
+</button>
+
+<style>
+  @layer starlight.core {
+    button {
+      position: fixed; top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2); inset-inline-end: var(--sl-nav-pad-x); z-index: var(--sl-z-index-navbar);
+      align-items: center; justify-content: center; width: var(--sl-menu-button-size); height: var(--sl-menu-button-size); padding: 0; border: 0; border-radius: 50%;
+      background-color: var(--sl-color-white); color: var(--sl-color-black); box-shadow: var(--sl-shadow-md); cursor: pointer;
+      transition: background-color 0.25s, color 0.15s, box-shadow 0.25s, transform 0.15s;
+    }
+    button:active { transform: scale(0.9); }
+    :global([data-theme='light']) button { background-color: var(--sl-color-black); color: var(--sl-color-white); }
+    button:has(~ :global(:popover-open)) { background-color: var(--sl-color-gray-2); box-shadow: none; }
+    :global([data-theme='light']) button:has(~ :global(:popover-open)) { background-color: var(--sl-color-gray-5); }
+
+    .bars { position: relative; width: 14px; height: 10px; }
+    i { position: absolute; top: 4px; left: 0; width: 100%; height: 2px; border-radius: 1px; background: currentColor; transition: transform 0.3s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.15s; }
+    i:first-child { transform: translateY(-4px); }
+    i:last-child { transform: translateY(4px); }
+    @media (hover: hover) {
+      button:hover i:first-child { transform: translateY(-5px); }
+      button:hover i:last-child { transform: translateY(5px); }
+    }
+    button:has(~ :global(:popover-open)) i:first-child { transform: rotate(45deg); }
+    button:has(~ :global(:popover-open)) i:nth-child(2) { transform: scaleX(0); opacity: 0; }
+    button:has(~ :global(:popover-open)) i:last-child { transform: rotate(-45deg); }
+
+    @media (prefers-reduced-motion: reduce) { button, i { transition: none; } }
+  }
+</style>
+
+<style is:global>
+  @layer starlight.core {
+    body:has(#starlight__sidebar:popover-open) { overflow: hidden; }
+    @media (min-width: 50rem) { body:has(#starlight__sidebar:popover-open) { overflow: auto; } }
+  }
+</style>

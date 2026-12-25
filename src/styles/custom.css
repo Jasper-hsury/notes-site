@@ -50,6 +50,15 @@ h1#_top { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.35; letter-spacin
 .sidebar-content a[aria-current='page'],
 .sidebar-content a[aria-current='page']:is(:hover, :focus) { background: none; color: var(--sl-color-text-accent); font-weight: 700; }
 
+/* 選單與三條線按鈕的 hover；只給滑鼠用，免得手機點完還留著底色 */
+.sidebar-content :is(summary, a) { border-radius: 0.25rem; transition: color 0.15s, background-color 0.15s; }
+@media (hover: hover) {
+  .sidebar-content :is(summary, a):hover { background: color-mix(in srgb, var(--sl-color-white) 8%, transparent); }
+  .sidebar-content :is(summary, a):hover, .sidebar-content summary:hover .large { color: var(--sl-color-text-accent); }
+  .sl-menu-button:hover { color: var(--sl-color-accent); }
+  :root[data-theme='light'] .sl-menu-button:hover { background-color: var(--sl-color-gray-6); }
+}
+
 /* 科目目次 */
 .contents { margin-top: 2.5rem; }
 .contents h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: 0.2em; color: var(--sl-color-text-accent); }
