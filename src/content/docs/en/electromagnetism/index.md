@@ -2,5 +2,5 @@
 title: "Electromagnetism"
 description: "Electrostatics, steady currents and magnetostatics"
 sidebar:
-  order: 10
+  order: 11
 ---
