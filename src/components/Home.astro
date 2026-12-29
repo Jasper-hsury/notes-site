@@ -32,9 +32,9 @@ const roman = (n: number) =>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={`/favicon.ico?v=${site.iconVersion}`} sizes="32x32" />
+    <link rel="icon" href={`/favicon.svg?v=${site.iconVersion}`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`/apple-touch-icon.png?v=${site.iconVersion}`} />
     {/* 與 Starlight 內頁相同的樣式優先順序，要放在其他樣式之前 */}
     <style is:inline>@layer starlight.base, starlight.reset, starlight.core, starlight.content, starlight.components, starlight.utils;</style>
     <ThemeProvider />
@@ -43,6 +43,14 @@ const roman = (n: number) =>
     <link rel="alternate" hreflang="en" href="/en/" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={site.url + (lang === 'en' ? '/en/' : '/')} />
+    <meta property="og:site_name" content={title} />
+    <meta property="og:image" content={site.url + site.shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.latinTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <main class="book">
