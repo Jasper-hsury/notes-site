@@ -17,6 +17,7 @@
 | 材料力學 | `mechanics-of-materials` |
 | 應用力學 | `applied-mechanics` |
 | 電子一 | `electronics-1` |
+| 電子二 | `electronics-2` |
 | 流體力學 | `fluid-mechanics` |
 | 控制系統一 | `control-systems-1` |
 | 電磁學 | `electromagnetism` |
