@@ -41,6 +41,7 @@ export default defineConfig({
     starlight({
       title: { 'zh-TW': site.title, en: site.en.title },
       locales: { root: { label: '繁體中文', lang: 'zh-TW' }, en: { label: 'English', lang: 'en' } },
+      favicon: `/favicon.svg?v=${site.iconVersion}`,
       customCss: [
         '@fontsource-variable/noto-serif-tc',
         '@fontsource-variable/eb-garamond',
@@ -63,8 +64,13 @@ export default defineConfig({
         // 先固定樣式層的順序，否則正式 build 後 reset 會蓋掉版面設定，內容會跑到左邊
         { tag: 'style', content: '@layer starlight.base, starlight.reset, starlight.core, starlight.content, starlight.components, starlight.utils;' },
         // 給不支援 SVG 圖示的瀏覽器與手機主畫面
-        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
-        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'icon', href: `/favicon.ico?v=${site.iconVersion}`, sizes: '32x32' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: `/apple-touch-icon.png?v=${site.iconVersion}` } },
+        // 貼到 LINE 等通訊軟體時的預覽圖
+        { tag: 'meta', attrs: { property: 'og:image', content: site.url + site.shareImage } },
+        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: site.latinTitle } },
       ],
     }),
   ],
