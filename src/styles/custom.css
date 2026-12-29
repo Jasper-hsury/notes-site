@@ -1,37 +1,37 @@
-/* 古書風：紙、墨、紅三色，和主頁一致 */
+/* 古書風：紙、墨、松綠三色，和主頁一致 */
 :root {
   --sl-font: 'EB Garamond Variable', 'Noto Serif TC Variable', 'Songti TC', serif;
   --sl-content-width: 46rem;
   --sl-text-body: 1.125rem;
   --sl-text-sm: 1rem;
   --sl-text-xs: 0.9375rem;
-  --desk: #131311;
-  --sl-color-white: #f1efe6;
-  --sl-color-gray-1: #e6e3d8;
-  --sl-color-gray-2: #cfccc0;
-  --sl-color-gray-3: #a5a297;
-  --sl-color-gray-4: #6b6960;
-  --sl-color-gray-5: #45443d;
-  --sl-color-gray-6: #2a2925;
-  --sl-color-black: #1d1c19;
-  --sl-color-accent-low: #4a1512;
-  --sl-color-accent: #ad1f1a;
-  --sl-color-accent-high: #ee8f84;
+  --desk: #101411;
+  --sl-color-white: #eef0e8;
+  --sl-color-gray-1: #e3e5de;
+  --sl-color-gray-2: #d2d5cd;
+  --sl-color-gray-3: #aaaca6;
+  --sl-color-gray-4: #7f827c;
+  --sl-color-gray-5: #545853;
+  --sl-color-gray-6: #303430;
+  --sl-color-black: #181d19;
+  --sl-color-accent-low: #143d2c;
+  --sl-color-accent: #1f6146;
+  --sl-color-accent-high: #86c9a6;
 }
 :root[data-theme='light'] {
-  --desk: #d9dbd2;
-  --sl-color-white: #1c1b19;
-  --sl-color-gray-1: #262521;
-  --sl-color-gray-2: #35332e;
-  --sl-color-gray-3: #5b594f;
-  --sl-color-gray-4: #85837a;
-  --sl-color-gray-5: #b9bbb1;
-  --sl-color-gray-6: #dfe1d8;
-  --sl-color-gray-7: #ebece6;
-  --sl-color-black: #f5f6f1;
-  --sl-color-accent-low: #f0d9d3;
-  --sl-color-accent: #ad1f1a;
-  --sl-color-accent-high: #7c1511;
+  --desk: #d8ddd2;
+  --sl-color-white: #1b211c;
+  --sl-color-gray-1: #262c26;
+  --sl-color-gray-2: #373d37;
+  --sl-color-gray-3: #61655f;
+  --sl-color-gray-4: #8d8f89;
+  --sl-color-gray-5: #b9bab3;
+  --sl-color-gray-6: #deded7;
+  --sl-color-gray-7: #ebeae4;
+  --sl-color-black: #f6f5ee;
+  --sl-color-accent-low: #d3e5da;
+  --sl-color-accent: #1f6146;
+  --sl-color-accent-high: #16442f;
 }
 :root { --sl-color-bg-nav: var(--sl-color-black) !important; --sl-color-bg-sidebar: var(--desk) !important; --sl-color-hairline-shade: var(--sl-color-gray-5) !important; }
 
@@ -44,7 +44,7 @@ h1#_top { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.35; letter-spacin
 .content-panel + .content-panel { border-top-color: var(--sl-color-white); }
 .sl-markdown-content :is(h2, h3):not(:where(.not-content *)) { color: var(--sl-color-text-accent); letter-spacing: 0.08em; font-size: 1.5rem; }
 
-/* 側邊欄：目前頁面用紅字，不用色塊 */
+/* 側邊欄：目前頁面用綠字，不用色塊 */
 .sidebar-content .large { letter-spacing: 0.06em; }
 .sidebar-content ul ul li { border-inline-start: 0; }
 .sidebar-content a[aria-current='page'],

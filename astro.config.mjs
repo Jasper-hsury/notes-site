@@ -23,10 +23,9 @@ const sidebar = fs
     const enFile = new URL(`en/${name}/index.md`, docs);
     const en = fs.existsSync(enFile) ? titleOf(fs.readFileSync(enFile, 'utf8')) : undefined;
     const items = [{ label: '課程總覽', translations: { en: 'Overview' }, slug: name }];
-    for (const [dir, text, textEn] of [['notes', '筆記', 'Notes'], ['problems', '題目', 'Problems'], ['scratch', '計算紙', 'Scratch Paper']]) {
-      if (hasPages(`${name}/${dir}/`))
-        items.push({ label: text, translations: { en: textEn }, items: [{ autogenerate: { directory: `${name}/${dir}` } }] });
-    }
+    // 篇名已寫明是筆記、題目或計算紙，不再多一層分類
+    for (const dir of ['notes', 'problems', 'scratch'])
+      if (hasPages(`${name}/${dir}/`)) items.push({ autogenerate: { directory: `${name}/${dir}` } });
     const order = Number(src.match(/^\s+order:\s*(\d+)/m)?.[1] ?? Infinity);
     return { order, label, translations: en ? { en } : {}, collapsed: true, items };
   })
