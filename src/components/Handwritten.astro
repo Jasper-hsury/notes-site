@@ -33,8 +33,14 @@ const searchWords = (n: number) =>
         {pages.map((_, i) => <option value={i + 1}>{`${i + 1} / ${pages.length}`}{heading(i + 1) && `　${heading(i + 1)}`}</option>)}
       </select>
     ) : <span>{t.pages(pages.length)}</span>}
+    <div class="zoom" role="group" aria-label={t.zoom}>
+      <button type="button" data-zoom="-1" aria-label={t.zoomOut} title={t.zoomOut}>−</button>
+      <button type="button" data-zoom="0" title={t.zoomReset} aria-live="polite">100%</button>
+      <button type="button" data-zoom="1" aria-label={t.zoomIn} title={t.zoomIn}>+</button>
+    </div>
     <a href={`/pdf/${enc(file)}`} download={download}>{t.download}</a>
   </div>
+  <div class="sheets">
   {pages.map((p, i) => {
     const src = `/pages/${enc(dir)}/${hash}-${i + 1}.webp`;
     return (
@@ -49,6 +55,7 @@ const searchWords = (n: number) =>
       </div>
     );
   })}
+  </div>
 </section>
 
 <script>
@@ -85,5 +92,54 @@ const searchWords = (n: number) =>
       if (!queued) { queued = true; requestAnimationFrame(sync); }
     }, { passive: true });
     sync();
+  }
+
+  // 縮放：放大時先往兩側空白延伸，超出可用寬度才在手寫稿內左右捲動
+  const MIN = 50, MAX = 200, STEP = 25;
+  const section = document.querySelector<HTMLElement>('.handwritten');
+  const bar = section?.querySelector<HTMLElement>('.bar');
+  const sheets = section?.querySelector<HTMLElement>('.sheets');
+  if (section && bar && sheets) {
+    const [out, reset, into] = section.querySelectorAll<HTMLButtonElement>('[data-zoom]');
+    const pane = section.closest('main') ?? document.body;
+    let zoom = 100;
+
+    const layout = () => {
+      const base = section.getBoundingClientRect();
+      const area = pane.getBoundingClientRect();
+      const gap = Math.max(0, Math.min(base.left - area.left, area.right - base.right) - 16);
+      const bleed = Math.min(gap, Math.max(0, (base.width * (zoom / 100 - 1)) / 2));
+      section.style.setProperty('--bleed', `${bleed}px`);
+      section.style.setProperty('--sheet', `${(base.width * zoom) / 100}px`);
+      section.classList.toggle('zoomed', zoom !== 100);
+    };
+
+    const setZoom = (next: number) => {
+      next = Math.min(MAX, Math.max(MIN, next));
+      if (next === zoom) return;
+      // 記住目前看到的位置，縮放後回到同一處
+      const line = bar.getBoundingClientRect().bottom;
+      const page = pages.map((p) => p.parentElement!).findLast((p) => p.getBoundingClientRect().top <= line);
+      const rect = page?.getBoundingClientRect();
+      const ratio = rect ? (line - rect.top) / rect.height : 0;
+      const centre = (sheets.scrollLeft + sheets.clientWidth / 2) / sheets.scrollWidth;
+
+      zoom = next;
+      layout();
+      reset.textContent = `${zoom}%`;
+      out.disabled = zoom === MIN;
+      into.disabled = zoom === MAX;
+
+      sheets.scrollLeft = centre * sheets.scrollWidth - sheets.clientWidth / 2;
+      if (page) {
+        const now = page.getBoundingClientRect();
+        scrollBy({ top: now.top + now.height * ratio - line, behavior: 'instant' });
+      }
+    };
+
+    out.addEventListener('click', () => setZoom(zoom - STEP));
+    into.addEventListener('click', () => setZoom(zoom + STEP));
+    reset.addEventListener('click', () => setZoom(100));
+    addEventListener('resize', () => { if (zoom !== 100) layout(); });
   }
 </script>
