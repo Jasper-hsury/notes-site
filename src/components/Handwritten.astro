@@ -1,5 +1,6 @@
 ---
 import { ui, type Lang } from '../lib/notes';
+import { pageKeywords } from '../lib/keywords';
 interface Props {
   lang: Lang; hash: string; file: string; dir: string; title: string; download: string;
   pages: { width: number; height: number }[];
@@ -11,6 +12,7 @@ const enc = (p: string) => p.split('/').map(encodeURIComponent).join('/');
 for (const { page } of outline) {
   if (page > pages.length) throw new Error(`${file}：outline 寫了第 ${page} 頁，但 PDF 只有 ${pages.length} 頁`);
 }
+const keywords = pageKeywords(dir, lang, pages.length);
 const heading = (n: number) => outline.find((o) => o.page === n)?.title;
 ---
 
@@ -33,16 +35,22 @@ const heading = (n: number) => outline.find((o) => o.page === n)?.title;
   {pages.map((p, i) => {
     const src = `/pages/${enc(dir)}/${hash}-${i + 1}.webp`;
     return (
-      <a class="page" id={`page-${i + 1}`} href={src} target="_blank" rel="noopener">
-        <img src={src} width={p.width} height={p.height} loading="lazy" decoding="async" alt={t.page(title, i + 1)} />
-      </a>
+      <div class="page">
+        {/* 標題給螢幕閱讀器與搜尋用：搜尋結果靠標題的 id 直接連到那一頁 */}
+        <h2 class="sr-only" id={`page-${i + 1}`}>{t.pageHeading(i + 1, heading(i + 1))}</h2>
+        {/* 關鍵字只給搜尋用，畫面上與螢幕閱讀器都不會出現 */}
+        {keywords.has(i + 1) && <p hidden>{keywords.get(i + 1)}</p>}
+        <a href={src} target="_blank" rel="noopener">
+          <img src={src} width={p.width} height={p.height} loading="lazy" decoding="async" alt={t.page(title, i + 1)} />
+        </a>
+      </div>
     );
   })}
 </section>
 
 <script>
   const select = document.querySelector<HTMLSelectElement>('[data-page-jump]');
-  const pages = [...document.querySelectorAll<HTMLElement>('.handwritten .page')];
+  const pages = [...document.querySelectorAll<HTMLElement>('.handwritten .page > h2')];
 
   // 題目的手寫稿預設收合；網址帶頁碼時先展開再捲過去
   const openFromHash = () => {

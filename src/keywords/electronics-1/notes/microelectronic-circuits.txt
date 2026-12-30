@@ -1,0 +1,11 @@
+# 頁碼 | 中文關鍵字 | 英文關鍵字
+2 | 反相放大器、非反相放大器、加權加法器、電壓隨耦器、單位增益放大器、差動放大器、重疊原理、共模拒斥比、有限開迴路增益 | operational amplifier, op amp, inverting amplifier, non-inverting amplifier, weighted summer, unity gain amplifier, voltage follower, difference amplifier, superposition principle, common-mode rejection ratio, CMRR, finite open-loop gain
+3 | 儀表放大器、電壓放大器、電流放大器、轉導放大器、轉阻放大器、輸入電阻、輸出電阻 | instrumentation amplifier, four amplifier types, voltage amplifier, current amplifier, transconductance amplifier, transresistance amplifier, input resistance, output resistance
+4 | 理想二極體、導通與截止、二極體電流方程式、熱電壓、小訊號電阻、稽納二極體、峰值逆向電壓、反向整流、戴維寧等效、運放加二極體、戴維南 | ideal diode, on and off, diode equation, thermal voltage, small-signal resistance, rd, Zener diode, peak inverse voltage, PIV, rectifier average, Thevenin equivalent
+5 | 半波整流、全波整流、中心抽頭變壓器、橋式整流、導通角、峰值電流、峰值逆向電壓、平均輸出電壓 | half-wave rectifier, full-wave rectifier, center-tapped transformer, bridge rectifier, conduction angle, peak current, peak inverse voltage, PIV
+6 | 濾波電容、漣波電壓、導通時間、二極體平均電流、二極體最大電流、半波、全波 | peak rectifier, filter capacitor, ripple voltage, conduction interval, average diode current, maximum diode current, half-wave, full-wave
+7 | 限幅器、截波電路、轉移特性、稽納崩潰電壓、逆向偏壓、橋式二極體、限幅口訣 | limiter, clipper, limiting circuit, transfer characteristic, Zener breakdown, reverse bias, diode bridge, threshold
+8 | 箝位電路、直流恢復器、電容充放電、方波、時間常數 | clamping circuit, clamper, DC restorer, capacitor charging and discharging, square wave, RC time constant
+9 | n 型半導體、p 型半導體、施體、受體、摻雜、本質載子濃度、內建電位、空乏區寬度、飽和電流 | n-type silicon, p-type silicon, donor, acceptor, doping, intrinsic carrier concentration, built-in voltage, depletion region width, saturation current, pn junction
+10 | NMOS、PMOS、截止區、三極區、飽和區、過驅動電壓、臨界電壓、通道長度調變、厄利電壓、輸出電阻、汲極電流 | NMOS, PMOS, cutoff, triode region, saturation region, overdrive voltage, VOV, threshold voltage, channel-length modulation, Early voltage, output resistance, ro, drain current
+11 | npn、pnp、主動區、反向主動區、截止、飽和、深度飽和、厄利效應、基極寬度調變、順向偏壓、逆向偏壓、電流增益、共射極特性曲線 | npn, pnp, active mode, reverse active, cutoff, saturation, deep saturation, VCEsat, Early effect, base-width modulation, EBJ, CBJ, forward bias, reverse bias, current gain, alpha, beta, common-emitter characteristics

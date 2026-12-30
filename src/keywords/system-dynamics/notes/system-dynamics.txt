@@ -1,0 +1,3 @@
+# 頁碼 | 中文關鍵字 | 英文關鍵字
+2 | 單位脈衝函數、單位步階函數、脈波函數、轉移函數、一般平面運動、牛頓第二定律、能量守恆、雷利法、自然頻率、碰撞、衝量、簡諧運動、初始條件、剛體動能、彈簧功、直流馬達、方塊圖化簡、車輛懸吊系統、狀態變數模型、狀態空間 | unit impulse, Dirac delta, unit step function, pulse function, transfer function, equation of motion, general plane motion, Newton's second law, conservation of energy, Rayleigh method, natural frequency, collision, impulse, simple harmonic motion, initial conditions, kinetic energy, spring work, DC motor, block diagram, vehicle suspension, state-variable model, state space
+3 | 拉普拉斯轉換性質、轉換微分、節點無質量、脈衝函數轉換、拉氏轉換 | Laplace transform properties, derivative of transform, massless node, Laplace transform of impulse

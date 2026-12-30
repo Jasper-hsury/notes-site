@@ -1,0 +1,35 @@
+# 頁碼 | 中文關鍵字 | 英文關鍵字
+2 | 應力、應變、虎克定律、楊氏模數、降伏應力、強度、破裂、剪應力、剪力模數、軸向變形、串聯桿、並聯桿、最小直徑 | stress, strain, Hooke's law, Young's modulus, yield stress, strength, fracture, shear stress, shear modulus, axial deformation, bars in series, bars in parallel, minimum diameter
+3 | 沖孔、剪力強度、剪斷面積、螺栓剪力、鉚釘剪力、斜桿、三桿結構、節點位移、對稱結構 | punching, shear strength, shear area, bolt shear, rivet shear, inclined bars, three-bar structure, joint displacement, symmetric structure
+4 | 自重造成的應力、自重伸長、變截面桿、圓錐桿、兩端固定桿、靜不定、疊加原理、熱應力、熱膨脹係數 | stress due to self-weight, elongation due to self-weight, variable cross-section bar, conical bar, bar fixed at both ends, statically indeterminate, principle of superposition, thermal stress, coefficient of thermal expansion
+5 | 階梯桿、兩端固定桿、熱應力、裝配間隙、壓縮位移、複合桿、串聯桿、並聯桿 | stepped bar, bar fixed at both ends, thermal stress, gap, compression, composite bar, bars in series, bars in parallel
+6 | 多層板熱應力、熱膨脹係數、剪力圖、彎矩圖、符號規定、分布負載與剪力彎矩關係、懸臂樑、懸臂梁、集中負載 | thermal stress in layered plates, coefficient of thermal expansion, shear force diagram, SFD, bending moment diagram, BMD, sign convention, relation between load shear and moment, cantilever beam, concentrated load
+7 | 懸臂樑、懸臂梁、多個集中負載、均布負載、剪力圖、彎矩圖、分段 | cantilever beam, multiple concentrated loads, uniformly distributed load, SFD, BMD, sections
+8 | 支承種類、滾支承、鉸支承、固定端、簡支樑、簡支梁、懸臂樑、懸臂梁、部分均布負載、剪力圖、彎矩圖 | support types, roller support, hinged support, pin support, fixed support, simply supported beam, cantilever beam, partial distributed load, SFD, BMD
+9 | 懸臂樑、懸臂梁、均布負載、三角形分布負載、最大彎矩、剪力圖、彎矩圖 | cantilever beam, uniformly distributed load, triangular distributed load, maximum bending moment, SFD, BMD
+10 | 簡支樑、簡支梁、集中負載、均布負載、支承反力、最大彎矩、剪力圖、彎矩圖 | simply supported beam, concentrated load, uniformly distributed load, reaction force, maximum bending moment, SFD, BMD
+11 | 簡支樑、簡支梁、部分均布負載、最大彎矩、剪力為零、剪力圖、彎矩圖 | simply supported beam, partial distributed load, maximum bending moment, zero shear force, SFD, BMD
+12 | 簡支樑、簡支梁、集中力偶、外伸樑、外伸梁、集中負載、剪力圖、彎矩圖 | simply supported beam, concentrated couple, overhanging beam, concentrated load, SFD, BMD
+13 | 外伸樑、外伸梁、均布負載、彎曲應力、中性軸、曲率半徑、彎曲應變、撓曲公式、截面慣性矩、中立軸 | overhanging beam, uniformly distributed load, bending stress, neutral axis, radius of curvature, bending strain, flexure formula, moment of inertia
+14 | 截面慣性矩、矩形截面、圓形截面、雅可比、極座標、極慣性矩 | moment of inertia, rectangular cross-section, circular cross-section, Jacobian, polar coordinates, polar moment of inertia
+15 | 截面慣性矩、矩形截面、組合截面 | moment of inertia, rectangular cross-section, composite section
+16 | 截面慣性矩、空心圓、空心矩形、I 形樑、工字樑、工字梁、平行軸定理、相減法 | moment of inertia, hollow circle, hollow rectangle, I-beam, parallel axis theorem, subtraction method
+17 | T 形截面、中性軸位置、形心、一次矩、加權平均、平行軸定理、截面慣性矩、中立軸 | T-section, position of neutral axis, centroid, first moment of area, weighted average, parallel axis theorem, moment of inertia
+18 | ㄇ形截面、槽形截面、倒 U 形截面、三角形截面、中性軸、截面慣性矩、中立軸 | channel section, inverted U section, triangular cross-section, neutral axis, moment of inertia
+19 | 最大彎曲應力、撓曲公式、中性軸、截面慣性矩、剪力圖、彎矩圖、簡支樑、簡支梁、懸臂樑、懸臂梁、正方形截面、三角形截面、圓形截面、變截面樑、變截面梁、中立軸 | maximum bending stress, flexure formula, neutral axis, moment of inertia, SFD, BMD, simply supported beam, cantilever beam, square cross-section, triangular cross-section, circular cross-section, tapered beam
+20 | 期中總整理、彎矩積分、自重伸長、形心、三角形慣性矩、平行軸定理、最大彎曲應力、虎克定律 | midterm summary, bending moment integration, elongation due to self-weight, centroid, moment of inertia of a triangle, parallel axis theorem, maximum bending stress, Hooke's law
+21 | 梁的撓度、樑的撓度、撓曲線方程式、曲率、斜率、切線角、正彎矩、邊界條件、懸臂樑、懸臂梁、集中負載 | beam deflection, deflection curve equation, curvature, slope, positive bending moment, boundary conditions, cantilever beam, concentrated load
+22 | 撓度、斜率、懸臂樑、懸臂梁、簡支樑、簡支梁、均布負載、三角形分布負載、邊界條件 | deflection, slope, cantilever beam, simply supported beam, uniformly distributed load, triangular distributed load, boundary conditions
+23 | 撓度、斜率、簡支樑、簡支梁、端點力偶、最大撓度、階梯樑、階梯梁、懸臂樑、懸臂梁、連續條件 | deflection, slope, simply supported beam, end moment, maximum deflection, stepped beam, cantilever beam, continuity conditions
+24 | 撓度、斜率、變截面樑、變截面梁、三角形平板樑、圓錐樑、懸臂樑、懸臂梁、截面慣性矩 | deflection, slope, variable cross-section beam, triangular plate beam, tapered beam, cantilever beam, moment of inertia
+25 | 撓度、斜率、懸臂樑、懸臂梁、簡支樑、簡支梁、集中負載、分段積分、連續條件、支承反力 | deflection, slope, cantilever beam, simply supported beam, concentrated load, piecewise integration, continuity conditions, reaction force
+26 | 靜不定樑、靜不定梁、兩端固定樑、兩端固定梁、一端固定一端簡支、均布負載、固定端彎矩、支承反力、撓度、對稱性 | statically indeterminate beam, fixed-fixed beam, propped cantilever, uniformly distributed load, fixed-end moment, reaction force, deflection, symmetry
+27 | 靜不定樑、靜不定梁、兩端固定樑、兩端固定梁、集中負載、固定端彎矩、支承反力、撓度、斜率 | statically indeterminate beam, fixed-fixed beam, concentrated load, fixed-end moment, reaction force, deflection, slope
+28 | 靜不定樑、靜不定梁、一端固定一端簡支、集中負載、支承反力、固定端彎矩 | statically indeterminate beam, propped cantilever, concentrated load, reaction force, fixed-end moment
+29 | 彈性應變能、應變能密度、彎曲應變能、能量法、保守力、懸臂樑、懸臂梁、集中負載、均布負載 | elastic strain energy, strain energy density, bending strain energy, energy method, conservative force, cantilever beam, concentrated load, uniformly distributed load
+30 | 彈性應變能、卡氏定理、卡斯蒂利亞諾定理、虛設力矩、撓度、斜率、簡支樑、簡支梁、懸臂樑、懸臂梁 | elastic strain energy, Castigliano's theorem, dummy moment, deflection, slope, simply supported beam, cantilever beam
+31 | 彈性應變能、彎曲應變能、簡支樑、簡支梁、集中負載 | elastic strain energy, bending strain energy, simply supported beam, concentrated load
+32 | 卡氏定理、卡斯蒂利亞諾定理、虛設力、虛設力矩、撓度、支承反力、靜不定樑、靜不定梁、部分均布負載 | Castigliano's theorem, dummy load, dummy moment, deflection, reaction force, statically indeterminate beam, partial distributed load
+33 | 勁度、剛度、馬克士威貝蒂互易定理、互易定理、卡氏定理、曲樑、曲梁、四分之一圓弧、半圓拱、支承反力、撓度 | stiffness, Maxwell-Betti reciprocal work theorem, Castigliano's theorem, curved beam, quarter circle, semicircular arch, reaction force, deflection
+34 | 勁度、剛度、馬克士威貝蒂互易定理、互易定理、卡氏定理、虛設力、撓度 | stiffness, Maxwell-Betti reciprocal work theorem, Castigliano's theorem, dummy load, deflection
+35 | 期末總整理、彎矩積分、自重伸長、形心、三角形慣性矩、圓形慣性矩、最大彎曲應力、撓曲線方程式、卡氏定理、平行軸定理、虎克定律 | final summary, bending moment integration, elongation due to self-weight, centroid, moment of inertia of a triangle, moment of inertia of a circle, maximum bending stress, deflection curve equation, Castigliano's theorem, parallel axis theorem, Hooke's law

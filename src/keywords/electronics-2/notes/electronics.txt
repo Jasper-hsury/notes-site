@@ -1,0 +1,31 @@
+# 頁碼 | 中文關鍵字 | 英文關鍵字
+2 | 增強型、空乏型、臨界電壓、截止區、三極區、線性區、飽和區、通道長度調變、厄利電壓、基體效應、背閘極效應、轉導、輸出電導、MOS 電容、寄生電容、重疊電容、小訊號模型 | enhancement MOSFET, depletion MOSFET, threshold voltage, cutoff, triode region, linear region, saturation region, channel-length modulation, Early voltage, body effect, back gate effect, transconductance, gm, gds, gmb, ro, output conductance, small-signal model, MOS capacitance, Cgs, Cgd, overlap capacitance
+3 | npn 與 pnp、截止、主動區、飽和、深度飽和、厄利效應、基極寬度調變、工作點、輸入電阻、輸出電阻、開路電壓增益、電阻反射法則、負載效應 | npn, pnp, cutoff, active mode, edge of saturation, deep saturation, forced beta, VCEsat, Early effect, base-width modulation, Q-point, dc bias, small-signal equivalent circuit, characterizing amplifiers, input resistance, output resistance, Rin, Rout, Avo, Gv, resistance reflection rule
+4 | 轉導、熱電壓、小訊號近似、混合 π 模型、T 模型、厄利效應、共射極、輸入電阻、電壓增益 | transconductance, gm, thermal voltage VT, small-signal approximation, r pi, re, ro, hybrid-pi model, T model, Early effect, common-emitter amplifier, voltage gain
+5 | 總電壓增益、短路電流增益、射極電阻、射極退化、電阻反射法則 | overall voltage gain, Gv, short-circuit current gain, Ais, common-emitter amplifier with emitter resistance Re, emitter degeneration, T model, resistance reflection rule
+6 | 共基極、射極退化電阻、負回授、非線性失真、電流緩衝器、高頻特性 | common-base amplifier, emitter degeneration resistance, negative feedback, nonlinear distortion, current buffer, overall voltage gain, gain-bandwidth product
+7 | 共集極、射極隨耦器、電壓緩衝器、輸出級、負載效應、電阻反射法則、戴維寧等效、戴維南 | common-collector amplifier, emitter follower, voltage buffer, output stage, loading effect, resistance reflection rule, Thevenin equivalent
+8 | 定電流源偏壓、參考電流、增益級、電流緩衝器、電壓緩衝器、三種組態比較 | constant-current source biasing, IREF, gain stage, current buffer, voltage buffer, comparison of CE CB CC amplifiers, configuration summary
+9 | MOSFET 電流源、BJT 電流源、參考電流、寬長比、輸出電阻、接面面積、本質增益、最大電壓增益 | MOSFET current source, BJT current source, current mirror, reference current, IREF, aspect ratio W/L, output resistance, junction area, intrinsic gain, A0
+10 | 主動負載、共源極、共射極、本質增益、電流源負載 | common-source amplifier with active load, common-emitter amplifier with active load, current-source load, intrinsic gain, gm ro
+11 | CMOS 共源極放大器、PMOS 電流源、負載曲線、電壓轉移特性、電流鏡負載 | CMOS implementation of CS amplifier, PMOS current source, load curve, voltage transfer characteristic, VTC, current mirror load
+12 | 共閘極、電流緩衝器、基體效應、T 模型、輸入電阻、輸出電阻、主動負載 | common-gate amplifier with active load, current buffer, body effect, gmb, T model, input resistance, output resistance, small-signal analysis
+13 | 共基極、輸出電阻、短路跨導、米勒效應、反相、同相、疊接放大器的優點、CS CG CE CB 比較 | common-base amplifier considering ro, output resistance, short-circuit transconductance, Gm, Miller effect, inverting, non-inverting, cascode advantages, comparison of CS CG CE CB
+14 | 共基極放大器證明、輸入電阻推導、輸出電阻推導、開路電壓增益推導、測試電源 | common-base amplifier proof, CB derivation, find Rin, find Rout, find Avo, test source
+15 | 疊接放大器、串疊、輸出電阻、開路電壓增益、短路跨導、本質增益 | MOS cascode amplifier, CS-CG, output resistance, open-circuit voltage gain, Gm, intrinsic gain
+16 | 疊接電流源、偏壓、增益級、電流緩衝器、保持飽和 | cascode current source, VBIAS, gain stage, current buffer, PMOS cascode load, output resistance
+17 | 疊接電流鏡、威爾森電流鏡、二極體接法、電晶體配對、頻寬 | cascode MOS mirror, Wilson MOS mirror, diode-connected transistor, transistor pairings, CD-CS, CC-CE, CD-CE, BiCMOS, bandwidth
+18 | 達靈頓組態、電流增益、源極退化、共源極、源極隨耦器、共汲極、電壓增益 | Darlington configuration, current gain, source degeneration, common-source amplifier with source resistance, source follower, common-drain, CD amplifier, body effect
+19 | 源極隨耦器輸出電阻、輸出級、低阻抗負載 | source follower output resistance, output stage, low-impedance load, chi, gmb/gm
+20 | 差動對、差動輸入電壓、共模電壓、虛接地、過驅動電壓、大訊號操作、尾電流源 | MOS differential pair, differential input voltage, common-mode voltage, VCM, virtual ground, overdrive voltage, VOV, large-signal operation, tail current
+21 | 差動增益、共模增益、共模拒斥比、單端輸出、差動輸出、半電路分析、不匹配、源極退化、虛接地 | differential gain, common-mode gain, common-mode rejection ratio, CMRR, single-ended output, differential output, half circuit, mismatch, source degeneration, RSS
+22 | 輸入偏移電壓、輸入抵補電壓、不匹配、兩級 CMOS 運算放大器、補償電容、主極點、米勒補償、負回授 | input offset voltage, VOS, mismatch, two-stage CMOS op amp, compensation capacitor, dominant pole, Miller effect, negative feedback, unity gain
+23 | 主動負載差動放大器、電流鏡負載、共模拒斥比、疊接主動負載、短路跨導 | MOS differential amplifier with active load, current mirror load, cascode active load, CMRR, Gm, differential gain
+24 | 低通濾波器、高通濾波器、耦合電容、旁路電容、寄生電容、中頻帶、頻寬、增益頻寬積、單位增益頻率、時間常數、3 dB 頻率、轉移函數、波德圖、高頻等效電路 | low-pass filter, high-pass filter, LPF, HPF, coupling capacitor, bypass capacitor, parasitic capacitance, midband gain, bandwidth, BW, gain-bandwidth product, unity-gain frequency, transition frequency, fT, time constant, 3-dB frequency, transfer function, Bode plot, high-frequency equivalent circuit, Cgs, Cgd, C pi, C mu
+25 | 米勒定理、等效阻抗、極點、零點、主極點近似、上 3 dB 頻率 | Miller's theorem, equivalent impedance, poles and zeros, dominant pole approximation, high-frequency gain function, fH
+26 | 共源極高頻響應、米勒效應、輸入電容、中頻增益、零點頻率、戴維寧等效、戴維南 | high-frequency response of CS amplifier, Miller effect, input capacitance, Cin, midband gain, fH, fT, Thevenin equivalent
+27 | 共射極高頻響應、米勒效應、輸入電容、回授元件、基極電阻 | high-frequency response of CE amplifier, Miller effect, C mu, C pi, input capacitance, rx, fH, 20 dB per decade
+28 | 開路時間常數、主極點、負載電容、共源極高頻響應 | open-circuit time constants, OCTC, Gray and Searle, dominant pole, load capacitance, CS amplifier high-frequency response, exact analysis
+29 | 共閘極高頻響應、疊接放大器頻率響應、頻寬、米勒效應、增益頻寬積 | high-frequency response of CG amplifier, frequency response of MOS cascode, OCTC, bandwidth extension, Miller effect, CS versus cascode, f3dB
+30 | 差動放大器頻率響應、共模增益、不匹配、尾電流源阻抗、極點、零點、單位增益頻率 | frequency response of differential amplifier, common-mode gain, mismatch, ZSS, CSS, active load, mirror pole, unity gain frequency
+31 | 低頻響應、旁路電容、耦合電容、短路時間常數、轉折頻率、電流鏡 | low-frequency response, bypass capacitor, coupling capacitor, time-constant technique, short-circuit time constants, break frequency, fL, current mirror

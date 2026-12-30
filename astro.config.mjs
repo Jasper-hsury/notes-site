@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
@@ -34,6 +35,12 @@ const sidebar = fs
 
 export default defineConfig({
   site: site.url,
+  // 搜尋畫面換成自己包的版本，讓結果直接連到真的有該關鍵字的頁
+  vite: {
+    resolve: {
+      alias: [{ find: /^@pagefind\/default-ui$/, replacement: fileURLToPath(new URL('./src/lib/pagefind-ui.js', import.meta.url)) }],
+    },
+  },
   markdown: {
     processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }),
   },
