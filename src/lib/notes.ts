@@ -12,6 +12,7 @@ export const ui = {
     page: (t: string, n: number) => `${t} 手寫稿第 ${n} 頁`,
     pageHeading: (n: number, h?: string) => `第 ${n} 頁${h ? `　${h}` : ''}`,
     outline: '章節目錄', jump: '跳到頁碼', search: '搜尋',
+    zoom: '縮放', zoomOut: '縮小', zoomIn: '放大', zoomReset: '回到 100%',
     download: '下載 PDF',
   },
   en: {
@@ -23,6 +24,7 @@ export const ui = {
     page: (t: string, n: number) => `${t}, handwritten page ${n}`,
     pageHeading: (n: number, h?: string) => `Page ${n}${h ? `: ${h}` : ''}`,
     outline: 'Chapters', jump: 'Jump to page', search: 'Search',
+    zoom: 'Zoom', zoomOut: 'Zoom out', zoomIn: 'Zoom in', zoomReset: 'Reset to 100%',
     download: 'Download PDF',
   },
 } as const;

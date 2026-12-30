@@ -91,6 +91,16 @@ h1#_top { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.35; letter-spacin
 .handwritten .bar { position: sticky; top: var(--sl-nav-height); z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; margin-bottom: 0.75rem; background: var(--sl-color-bg); border-bottom: 1px solid var(--sl-color-gray-5); font-size: 1rem; }
 .handwritten .bar a { flex-shrink: 0; }
 .handwritten select { min-width: 0; max-width: 100%; padding: 0.35rem 0.25rem; border: 0; background: var(--sl-color-bg); color: var(--sl-color-white); font: inherit; text-overflow: ellipsis; cursor: pointer; }
+/* 縮放 */
+.handwritten .zoom { display: flex; align-items: center; flex-shrink: 0; margin-inline-start: auto; }
+.handwritten .zoom button { min-width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: 0.25rem; background: none; color: var(--sl-color-white); font: inherit; font-variant-numeric: lining-nums tabular-nums; cursor: pointer; }
+.handwritten .zoom button[data-zoom='0'] { min-width: 3rem; }
+.handwritten .zoom button:disabled { color: var(--sl-color-gray-4); cursor: default; }
+@media (hover: hover) { .handwritten .zoom button:enabled:hover { background: color-mix(in srgb, var(--sl-color-white) 8%, transparent); color: var(--sl-color-text-accent); } }
+.handwritten.zoomed .sheets { margin-inline: calc(-1 * var(--bleed)); overflow: auto hidden; }
+.handwritten.zoomed .page { width: var(--sheet); margin-inline: auto; }
+/* 頁面比跳頁列寬時，把跳頁列的底色一起往兩側延伸 */
+.handwritten.zoomed .bar { box-shadow: var(--bleed) 0 var(--sl-color-bg), calc(-1 * var(--bleed)) 0 var(--sl-color-bg); }
 .handwritten .page { position: relative; }
 .handwritten .page > h2 { top: 0; scroll-margin-top: 2.25rem; }
 .handwritten .page > a { display: block; }
