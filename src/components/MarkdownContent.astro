@@ -1,6 +1,7 @@
 ---
 import manifest from '../generated/pages.json';
-import { downloadName, keyOf, ui, type Lang } from '../lib/notes';
+import { splitHan } from '../lib/keywords';
+import { downloadName, keyOf, otherVersion, ui, type Lang } from '../lib/notes';
 import Handwritten from './Handwritten.astro';
 import Comments from './Comments.astro';
 import CourseContents from './CourseContents.astro';
@@ -13,6 +14,9 @@ const pdf = (manifest as Record<string, any>)[key];
 const download = pdf && await downloadName(key, lang);
 const [course, kind, ...rest] = key.split('/');
 const { tags = [], difficulty, title, outline = [], aliases = [] } = entry.data;
+// 另一個語言的篇名、標籤與章節也要搜尋得到
+const other = await otherVersion(key, lang);
+const searchable = splitHan([...new Set([...aliases, ...(other ? [other.title, ...(other.tags ?? []), ...(other.aliases ?? [])] : [])])].join('、'), lang);
 ---
 
 <div class="sl-markdown-content">
@@ -22,11 +26,11 @@ const { tags = [], difficulty, title, outline = [], aliases = [] } = entry.data;
       {tags.map((tag: string) => <span>#{tag}</span>)}
     </p>
   )}
-  {aliases.length > 0 && <span data-aliases={aliases.join('、')} data-pagefind-index-attrs="data-aliases"></span>}
+  {searchable && <span data-aliases={searchable} data-pagefind-index-attrs="data-aliases"></span>}
   <slot />
   {kind === 'index' && <CourseContents course={course} lang={lang} />}
   {pdf && (kind === 'problems' ? (
-    <details><summary>{t.solution}</summary><Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} download={download} /></details>
-  ) : <Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} download={download} />)}
+    <details><summary>{t.solution}</summary><Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} otherOutline={other?.outline ?? []} download={download} /></details>
+  ) : <Handwritten {...pdf} lang={lang} dir={key} title={title} outline={outline} otherOutline={other?.outline ?? []} download={download} />)}
 </div>
 {rest.length > 0 && <Comments />}
