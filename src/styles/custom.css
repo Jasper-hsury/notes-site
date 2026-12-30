@@ -91,7 +91,9 @@ h1#_top { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.35; letter-spacin
 .handwritten .bar { position: sticky; top: var(--sl-nav-height); z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; margin-bottom: 0.75rem; background: var(--sl-color-bg); border-bottom: 1px solid var(--sl-color-gray-5); font-size: 1rem; }
 .handwritten .bar a { flex-shrink: 0; }
 .handwritten select { min-width: 0; max-width: 100%; padding: 0.35rem 0.25rem; border: 0; background: var(--sl-color-bg); color: var(--sl-color-white); font: inherit; text-overflow: ellipsis; cursor: pointer; }
-.handwritten .page { display: block; scroll-margin-top: 2.25rem; }
+.handwritten .page { position: relative; }
+.handwritten .page > h2 { top: 0; scroll-margin-top: 2.25rem; }
+.handwritten .page > a { display: block; }
 .handwritten a { color: var(--sl-color-text-accent); }
 .handwritten img { display: block; width: 100%; height: auto; margin-bottom: 1rem; background: #fff; border: 1px solid var(--sl-color-gray-5); }
 .comments { margin-top: 3rem; }

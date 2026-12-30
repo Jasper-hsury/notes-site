@@ -1,0 +1,5 @@
+# 頁碼 | 中文關鍵字 | 英文關鍵字
+1 | 單位步階函數、廣義函數、測試函數、分部積分、脈衝響應、傅立葉轉換、傅里葉 | unit step function, Heaviside function, Dirac delta, distribution, generalized function, test function, integration by parts, impulse response, numerator dynamics, Fourier transform
+2 | 廣義微分、微積分基本定理、測試函數、數值檢查、高斯函數 | distributional derivative, fundamental theorem of calculus, test function, numerical check, Gaussian
+3 | 矩形脈衝、極限、平均值、步階函數的拉普拉斯轉換、脈衝的拉普拉斯轉換、拉氏轉換 | rectangular pulse limit, ramp approximation, average value, Laplace transform of step, Laplace transform of delta
+4 | 篩選性質、廣義微分、步階函數是脈衝函數的積分 | sifting property, sampling property, distributional derivative, step function as integral of delta

@@ -1,0 +1,10 @@
+# 頁碼 | 中文關鍵字 | 英文關鍵字
+2 | 上界、下界、數列、有界、單調、羅必達法則、極限、瑕積分是否存在 | upper bound, lower bound, sequence, boundedness, monotonicity, L'Hopital's rule, limit, improper integral
+3 | 瑕積分、廣義積分、收斂、發散、極限比較審斂法、積分審斂法、證明 e 是無理數 | improper integral, p-integral, converge or diverge, limit comparison, integral test, proof that e is irrational
+4 | 比值審斂法、比較審斂法、級數收斂、泰勒多項式、拉格朗日餘項、誤差估計、泰勒展開 | ratio test, comparison test, series convergence, Taylor polynomial, Lagrange form of the remainder, error estimate, expand in powers
+5 | 收斂區間、根值審斂法、比值審斂法、交錯級數、端點、冪級數展開、逐項微分、逐項積分 | interval of convergence, root test, ratio test, alternating series, endpoints, power series expansion, differentiate the series, integrate the series
+6 | 級數近似積分、餘項估計、等高線、偏微分、二階偏導數、方向導數、梯度 | approximate integral by series, remainder estimate, level curves, partial derivatives, second-order partials, directional derivative, gradient
+7 | 多變數函數極限、極限不存在、沿不同路徑、偏導數定義、連鎖律、絕對極值、邊界參數式、臨界點、駐點 | limit of several variables, limit does not exist, along different paths, partial derivative at a point, chain rule, absolute extreme values, parametrize the boundary, critical number, stationary point
+8 | 絕對極大值、絕對極小值、拉格朗日乘數法、外積方程式、二重積分、上和、下和、分割 | absolute maximum, absolute minimum, Lagrange multipliers, cross-product equation, double integral, upper sum, lower sum, partition
+9 | 交換積分順序、二重積分、反三角函數圖形、線積分、中心力場、梯度場、位勢函數 | change the order of integration, double integral, graphs of arccos and arcsin, line integral, central force field, gradient field, potential function
+10 | 格林定理、星形線面積、線積分、封閉曲線包含原點 | Green's theorem, area of astroid, line integral, closed curve enclosing the origin
