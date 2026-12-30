@@ -31,6 +31,12 @@ export const ui = {
 export const keyOf = (filePath = '') =>
   filePath.replace(/^.*src\/content\/docs\//, '').replace(/^en\//, '').replace(/\.mdx?$/, '');
 
+/** 同一篇的另一個語言版本，讓搜尋兩種語言都找得到 */
+export async function otherVersion(key: string, lang: Lang) {
+  const docs = await getCollection('docs');
+  return docs.find((d) => keyOf(d.filePath) === key && /^en(\/|$)/.test(d.id) === (lang === 'zh'))?.data;
+}
+
 /**
  * 下載時的檔名：中文是「電路學筆記.pdf」，英文是「Electric Circuits note.pdf」。
  * 同一科同一類有好幾份時，改用各篇標題，避免檔名重複。

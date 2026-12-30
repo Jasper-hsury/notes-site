@@ -2,6 +2,13 @@ import { PagefindUI as Base } from '@pagefind/default-ui/npm_dist/mjs/ui-core.mj
 
 const squash = (s) => s.toLowerCase().replace(/[\s\u200b]+/g, '');
 
+// 英文版的索引把中文逐字存放（見 keywords.ts 的 splitHan），查詢也要照樣拆開
+const splitHan = (term) =>
+  document.documentElement.lang.startsWith('zh') ? term : term.replace(/\p{Script=Han}/gu, ' $& ').trim();
+
+// 結果摘要不顯示為了逐字索引而加的空格
+const joinHan = (html) => html.replace(/([\p{Script=Han}、](?:<\/?mark>)*)\s+(?=(?:<\/?mark>)*[\p{Script=Han}、])/gu, '$1');
+
 /**
  * Pagefind 把中文拆成單字比對，搜「莫爾圓」會列出只有「圓」的頁。
  * 這裡只留下整個詞都出現的頁；一頁都沒有時維持原本的結果。
@@ -30,13 +37,17 @@ export function keepExactPages(result, query) {
 }
 
 export class PagefindUI extends Base {
-  constructor({ processResult, ...options }) {
+  constructor({ processResult, processTerm, ...options }) {
     super({
       ...options,
+      processTerm: (term) => splitHan(processTerm ? processTerm(term) : term),
       processResult: (result) => {
         processResult?.(result);
         const input = document.querySelector(`${options.element} input`);
         keepExactPages(result, input?.value ?? '');
+        for (const item of [result, ...(result.sub_results ?? [])]) {
+          if (item.excerpt) item.excerpt = joinHan(item.excerpt);
+        }
       },
     });
   }
